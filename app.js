@@ -145,7 +145,7 @@ function tunnel() {
     $(".hero video")?.remove();
     if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
-      `<div class="label">Chicago Bears Fan Universe</div><h1>${a}<br><em>${b}</em></h1><p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+      `<div class="label">Chicago Bears Fan Universe • 3.1</div><h1>${a}<br><em>${b}</em></h1><p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
     $(".pager span").innerHTML =
       pad(index + 1) +
       ' <i style="--progress:' +
@@ -382,16 +382,14 @@ function render() {
     document
       .querySelectorAll(".tabs button")
       .forEach((b, n) => (b.onclick = () => selectTab(n)));
-    document
-      .querySelectorAll(".railTitle button")
-      .forEach(
-        (b, n) =>
-          (b.onclick = () =>
-            $(".portraits").scrollBy({
-              left: (n ? 1 : -1) * $(".portraits").clientWidth,
-              behavior: "smooth",
-            })),
-      );
+    document.querySelectorAll(".railTitle button").forEach(
+      (b, n) =>
+        (b.onclick = () =>
+          $(".portraits").scrollBy({
+            left: (n ? 1 : -1) * $(".portraits").clientWidth,
+            behavior: "smooth",
+          })),
+    );
     selectTab(0);
   }
   if (i === 4)
@@ -410,4 +408,19 @@ function render() {
 window.onhashchange = render;
 render();
 setInterval(clock, 1000);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+if ("serviceWorker" in navigator) {
+  const workers = navigator.serviceWorker;
+  let active = workers.controller;
+  workers.addEventListener("controllerchange", () => {
+    if (active && workers.controller !== active) location.reload();
+    active = workers.controller;
+  });
+  workers
+    .register("./sw.js", { updateViaCache: "none" })
+    .then((registration) => {
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && navigator.onLine)
+          registration.update().catch(() => {});
+      });
+    });
+}

@@ -1,4 +1,7 @@
-const version = "midway-monsters-3.1.2";
+// Private previews and production may share an origin with another edition.
+const prefix =
+  "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
+const version = prefix + "3.1.3";
 const assets = [
   "./",
   "index.html",
@@ -32,7 +35,21 @@ const assets = [
   ...["club", "week", "edition-2026-12-21"].map((f) => "data/" + f + ".json"),
 ];
 self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open(version).then((cache) => cache.addAll(assets))),
+  e.waitUntil(
+    caches
+      .open(version)
+      .then((cache) =>
+        cache.addAll(
+          assets.map(
+            (path) =>
+              new Request(new URL(path, self.registration.scope), {
+                cache: "reload",
+              }),
+          ),
+        ),
+      )
+      .then(() => self.skipWaiting()),
+  ),
 );
 self.addEventListener("activate", (e) =>
   e.waitUntil(
@@ -41,7 +58,7 @@ self.addEventListener("activate", (e) =>
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith("midway-") && k !== version)
+            .filter((k) => k.startsWith(prefix) && k !== version)
             .map((k) => caches.delete(k)),
         ),
       )
