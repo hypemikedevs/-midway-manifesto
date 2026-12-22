@@ -1,18 +1,79 @@
 {
- "date":"2026-12-21",
- "week":16,"kickoff":"2026-12-25T12:00:00-06:00","opponent":"Green Bay","broadcast":"Netflix • ESPN Chicago • WVIV",
- "forecast":"Christmas Day forecast • Mostly sunny, high near 35°F",
- "weather":"https://forecast.weather.gov/MapClick.php?lat=41.8623&lon=-87.6167",
- "comparison":[["Through 14 games","Chicago","Green Bay"],["Total offense (yd)","5,326","4,810"],["Rushing (yd)","1,890","1,116"],["Rushing allowed (yd)","1,566","1,817"],["Third down","85/192 · 44.3%","66/174 · 37.9%"],["Opponent third down","47/166","82/186"]],
- "packers":"https://www.packers.com/team/stats/",
- "keys":["Run at Green Bay early. The Packers have allowed 1,817 rushing yards. Force a safety down before taking a shot off play action.","Keep the Packers behind the sticks. Chicago has held opponents to 47 conversions in 166 third downs."],
- "metrics":[["Chicago","2026"],["Offense • yards/game","4th"],["Defense • yards allowed/game","19th"],["Turnover differential","0"],["Red zone TD","30/51 · 58.8%"],["Third down","85/192 · 44.3%"]],
- "sources":{"Offense":"https://www.footballdb.com/stats/teamstat.html?group=O&cat=T","Defense":"https://www.footballdb.com/stats/teamstat.html?group=D&cat=T","Red zone":"https://www.statmuse.com/nfl/ask/bears-red-zone-touchdown-percentage-this-season"},
- "depthDate":"2026-12-16",
- "race":"https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division",
- "seeds":[["San Francisco","13–1"],["Chicago","11–3"],["New York Giants","8–5–1"],["Carolina","8–6"],["Detroit","11–3"],["Minnesota","10–4"],["Seattle","9–5"],["Los Angeles Rams","8–6"],["Green Bay","8–6"],["Washington","6–7–1"]],
- "guide":"Beat Green Bay to clinch a playoff berth. Pull for Detroit to lose to give Chicago room atop the North. Chicago owns the head-to-head edge after a 39–35 win in Detroit. A January 3 win locks in that tiebreaker.",
- "ties":"For two teams in the division, start with head-to-head, then division record, common games and conference record, followed by strength of victory and strength of schedule.",
- "history":"https://www.profootballhof.com/teams/chicago-bears/",
- "years":[["1920","Decatur Staleys","George Halas and the roots of a charter franchise. The Staleys moved to Chicago in 1921 and took the Bears name in 1922."],["1940","The T formation","Sid Luckman ran the offense as Chicago routed Washington 73–0 in the NFL title game."],["1963","Wrigley Field","The Bears held the Giants to ten points, winning 14–10 for their eighth championship."],["1985","Super Bowl XX","Walter Payton, Mike Singletary and Richard Dent helped bring Chicago its ninth title. The Bears beat New England 46–10 in New Orleans. Dent took home MVP honors."],["2006","Back on top of the NFC","Chicago won its second NFC championship. Devin Hester opened Super Bowl XLI with a kickoff return for a touchdown."]]
+  "date": "2026-12-21",
+  "week": 16,
+  "kickoff": "2026-12-25T12:00:00-06:00",
+  "opponent": "Green Bay",
+  "broadcast": "Netflix • ESPN Chicago • WVIV",
+  "forecast": "Christmas Day forecast • Mostly sunny, high near 35°F",
+  "weather": "https://forecast.weather.gov/MapClick.php?lat=41.8623&lon=-87.6167",
+  "comparison": [
+    ["Through 14 games", "Chicago", "Green Bay"],
+    ["Total offense (yd)", "5,326", "4,810"],
+    ["Rushing (yd)", "1,890", "1,116"],
+    ["Rushing allowed (yd)", "1,566", "1,817"],
+    ["Third down", "85/192 · 44.3%", "66/174 · 37.9%"],
+    ["Opponent third down", "47/166", "82/186"]
+  ],
+  "packers": "https://www.packers.com/team/stats/",
+  "keys": [
+    "Run at Green Bay early. The Packers have allowed 1,817 rushing yards. Force a safety down before taking a shot off play action.",
+    "Keep the Packers behind the sticks. Chicago has held opponents to 47 conversions in 166 third downs."
+  ],
+  "metrics": [
+    ["Chicago", "2026"],
+    ["Offense • yards/game", "4th"],
+    ["Defense • yards allowed/game", "19th"],
+    ["Turnover differential", "0"],
+    ["Red zone TD", "30/51 · 58.8%"],
+    ["Third down", "85/192 · 44.3%"]
+  ],
+  "sources": {
+    "Offense": "https://www.footballdb.com/stats/teamstat.html?group=O&cat=T",
+    "Defense": "https://www.footballdb.com/stats/teamstat.html?group=D&cat=T",
+    "Red zone": "https://www.statmuse.com/nfl/ask/bears-red-zone-touchdown-percentage-this-season"
+  },
+  "depthDate": "2026-12-16",
+  "race": "https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division",
+  "seeds": [
+    ["San Francisco", "13–1"],
+    ["Chicago", "11–3"],
+    ["New York Giants", "8–5–1"],
+    ["Carolina", "8–6"],
+    ["Detroit", "11–3"],
+    ["Minnesota", "10–4"],
+    ["Seattle", "9–5"],
+    ["Los Angeles Rams", "8–6"],
+    ["Green Bay", "8–6"],
+    ["Washington", "6–7–1"]
+  ],
+  "guide": "Beat Green Bay to clinch a playoff berth. Pull for Detroit to lose to give Chicago room atop the North. Chicago owns the head-to-head edge after a 39–35 win in Detroit. A January 3 win locks in that tiebreaker.",
+  "ties": "For two teams in the division, start with head-to-head, then division record, common games and conference record, followed by strength of victory and strength of schedule.",
+  "history": "https://www.profootballhof.com/teams/chicago-bears/",
+  "years": [
+    [
+      "1920",
+      "Decatur Staleys",
+      "George Halas and the roots of a charter franchise. The Staleys moved to Chicago in 1921 and took the Bears name in 1922."
+    ],
+    [
+      "1940",
+      "The T formation",
+      "Sid Luckman ran the offense as Chicago routed Washington 73–0 in the NFL title game."
+    ],
+    [
+      "1963",
+      "Wrigley Field",
+      "The Bears held the Giants to ten points, winning 14–10 for their eighth championship."
+    ],
+    [
+      "1985",
+      "Super Bowl XX",
+      "Walter Payton, Mike Singletary and Richard Dent helped bring Chicago its ninth title. The Bears beat New England 46–10 in New Orleans. Dent took home MVP honors."
+    ],
+    [
+      "2006",
+      "Back on top of the NFC",
+      "Chicago won its second NFC championship. Devin Hester opened Super Bowl XLI with a kickoff return for a touchdown."
+    ]
+  ]
 }
