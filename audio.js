@@ -1,39 +1,39 @@
-let context, bed;
-export function toggleSound(e) {
-  context ??= new AudioContext();
-  context.resume();
-  const active = !bed;
-  if (active) {
-    const buffer = context.createBuffer(
-      1,
-      context.sampleRate * 4,
-      context.sampleRate,
-    );
-    const data = buffer.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < data.length; i++)
-      data[i] = last = 0.96 * last + 0.018 * (Math.random() - 0.5);
-    bed = context.createBufferSource();
-    bed.buffer = buffer;
-    bed.loop = true;
-    bed.connect(context.destination);
-    bed.start();
-    tone(330);
-  } else {
-    bed.stop();
-    bed = null;
-  }
-  e.currentTarget.setAttribute("aria-pressed", active);
+let context, bed, index = -1
+const tracks = ["Bear Down • Crowd chant","Lake Effect • Hip hop","Sunday Brass • Fanfare"]
+export function toggleSound(event) {
+ const button=event.currentTarget
+ context??=new AudioContext()
+ context.resume()
+ bed?.pause()
+ index=index===2?-1:index+1
+ const title=tracks[index]||"Music off"
+ button.setAttribute('aria-pressed',index>=0)
+ button.setAttribute('aria-label',title+'. Next: '+(tracks[index+1]||'Off'))
+ let note=document.querySelector('#nowPlaying')
+ if(!note){
+  note=document.createElement('span')
+  note.id='nowPlaying'
+  note.role='status'
+  button.after(note)
+ }
+ note.textContent=title
+ clearTimeout(note.timer)
+ note.timer=setTimeout(()=>note.textContent='',2800)
+ bed=null
+ if(index>=0){
+  const song=new Audio('./art/music'+index+'.mp3')
+  song.loop=true
+  bed=song
+  song.play().catch(()=>{if(bed===song)note.textContent='Track unavailable'})
+ }
 }
 export function tone(hz) {
-  if (!bed) return;
-  const osc = context.createOscillator(),
-    gain = context.createGain();
-  osc.type = "square";
-  osc.frequency.value = hz;
-  osc.connect(gain).connect(context.destination);
-  gain.gain.value = 0.045;
-  gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.23);
-  osc.start();
-  osc.stop(context.currentTime + 0.25);
+ if(!bed)return
+ const osc=context.createOscillator(), gain=context.createGain()
+ osc.frequency.value=hz
+ osc.connect(gain).connect(context.destination)
+ gain.gain.value=.07
+ gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.18)
+ osc.start()
+ osc.stop(context.currentTime+.18)
 }
