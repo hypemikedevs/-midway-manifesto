@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-21",
+  "record": "11–3",
+  "next": {
+    "opponent": "Green Bay Packers",
+    "date": "2026-12-25T12:00:00-06:00",
+    "venue": "Soldier Field"
+  },
+  "north": [
+    [
+      "Chicago",
+      11,
+      3
+    ],
+    [
+      "Detroit",
+      11,
+      3
+    ],
+    [
+      "Minnesota",
+      10,
+      4
+    ],
+    [
+      "Green Bay",
+      8,
+      6
+    ]
+  ],
+  "leaders": [
+    [
+      "Caleb Williams",
+      "Passing yards",
+      2919
+    ],
+    [
+      "D’Andre Swift",
+      "Rushing yards",
+      752
+    ],
+    [
+      "Rome Odunze",
+      "Receiving yards",
+      954
+    ],
+    [
+      "Montez Sweat",
+      "Sacks",
+      6
+    ]
+  ],
+  "injuries": [
+    [
+      "Kyler Gordon",
+      "Hamstring",
+      "Not expected to play"
+    ],
+    [
+      "Elijah Hicks",
+      "Toe",
+      "Not expected to play"
+    ],
+    [
+      "Dillon Thieneman",
+      "Concussion",
+      "Unlikely"
+    ],
+    [
+      "Coby Bryant",
+      "Recovery",
+      "Availability pending"
+    ]
+  ],
+  "news": [
+    [
+      "Buffalo ends Chicago’s winning streak",
+      "Chicago lost 34–28; Williams threw for 391 yards.",
+      "https://www.reuters.com/sports/nfl/bills-win-battle-with-bears-clinch-afc-east-title--flm-2026-12-20/"
+    ],
+    [
+      "The North remains in Chicago’s hands",
+      "Chicago leads Detroit on head-to-head; both are 11–3.",
+      "https://www.prideofdetroit.com/detroit-lions-nfl-playoffs/185602/lions-playoff-picture-sunday-night-football-nfc-north-wild-card-standings-week-15"
+    ],
+    [
+      "Secondary under pressure",
+      "Three defensive backs are unlikely to play Friday; Bryant is being evaluated.",
+      "https://www.windycitygridiron.com/chicago-bears-injuries/130319/chicago-bears-injury-updates-coby-bryant-dillon-thieneman-kyler-gordon-and-elijah-hicks"
+    ]
+  ],
+  "sources": [
+    "https://www.betmetrics.ai/nfl/chicago-bears",
+    "https://www.windycitygridiron.com/chicago-bears-injuries/130319/chicago-bears-injury-updates-coby-bryant-dillon-thieneman-kyler-gordon-and-elijah-hicks"
+  ],
+  "note": "Reported availability, not official final game designations."
+}
