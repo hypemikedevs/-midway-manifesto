@@ -1,3 +1,3 @@
-3.0 development candidate. See README.md for verification and refresh instructions.
+3.1 development candidate. See README.md for verification and refresh instructions.
 Keep GitHub Pages serving main until the owner approves a tested release.
 After approval merge the reviewed branch through GitHub and verify the repository subpath, offline restart and cache upgrade. Revert the merge if production fails verification.

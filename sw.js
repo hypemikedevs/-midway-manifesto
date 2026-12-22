@@ -1,4 +1,4 @@
-const version = "midway-monsters-3.0.3";
+const version = "midway-monsters-3.1.2";
 const assets = [
   "./",
   "index.html",
@@ -13,7 +13,16 @@ const assets = [
   "cover.jpg",
   ...Array.from({ length: 6 }, (_, i) => "page" + (i + 1) + ".jpg"),
   "art/anton.ttf",
-  "art/lights.mp4",
+  "apple-touch-icon.png",
+  "edition.css",
+  "issue.js",
+  "lake.js",
+  "vendor/flip.js",
+  "data/portraits.json",
+  "art/stadium.mp4",
+  ...Array.from({ length: 52 }, (_, i) => "art/face" + i + ".webp"),
+  ...Array.from({ length: 6 }, (_, i) => "art/story" + i + ".webp"),
+  ...Array.from({ length: 3 }, (_, i) => "art/music" + i + ".mp3"),
   "art/player0.webp",
   "art/player1.webp",
   "art/player2.webp",

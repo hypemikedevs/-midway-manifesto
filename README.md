@@ -1,4 +1,4 @@
-# The Midway Manifesto 3.0
+# The Midway Manifesto 3.1
 
 [Desktop](docs/screens/tunnel1440.webp) · [iPhone emulation](docs/screens/iphone.webp) · [All nine destinations](docs/screens) · [Plan](docs/development.md)
 
@@ -21,4 +21,12 @@ December 22 test pass covered 1440×900 and 390×844, all nine routes, reader, r
 
 Chromium reported no installability errors in a persistent profile but rejected installation with kWebAppDisabled. Verify Safari Add to Home Screen, standalone restart in airplane mode, audio, gestures and update from v2 on a physical iPhone. GitHub Pages subpath tested locally only. No production changes.
 
-Original generated portraits are interpretations of three featured players. Full team portraits are linked through the club. Arcade characters are fictional. Sound is synthesized. The fireworks loop is rendered by tools/fireworks.py with NumPy, Pillow and FFmpeg. Runway quoted 60 credits against two available. The bracket is a conditional wild-card round. The reader retains image pages without text transcripts. Check likeness, media rights and accessibility before publishing.
+The 55 illustrated portraits interpret the active roster on December 22. They are not verified photographic likenesses. See the club roster for official headshots. Arcade characters are fictional. The sound button cycles between three original tracks and silence. The fireworks loop is rendered by tools/fireworks.py with NumPy, Pillow and FFmpeg. The stadium loop uses a Runway master and tools/stadium-loop.py. The bracket is a conditional wild-card round. The reader retains image pages without text transcripts. Check likeness, media rights and accessibility before publishing.
+
+## December 22 experience update
+
+The 55 entries in data/portraits.json are in fixed asset order. The first three use player0–2, the others use face0–51. Match on full name, never on roster position. When a new illustration is approved, append it and update the cache inventory. The five Vault scenes are artistic reconstructions. The campus diagram is schematic. Apple Maps resolves destination names and handles routing. Check pass restrictions against Soldier Field before each event.
+
+The original issue lives below the interactive atlas. The reader uses StPageFlip (MIT, vendor/LICENSE). The three 30-second tracks and five-second stadium master used 90 Runway credits. Retain the master outside the public app. Preview uses a 4.5-second crossfaded H.264 version. The original fireworks simulation remains in art for future use.
+
+Run python tools/edition-test.py against the nested local server to exercise the new audio, map, race, gallery, reader and video offline. Close older app windows to let updated service workers activate. Re-add the preview to the Home Screen to refresh its cached icon.

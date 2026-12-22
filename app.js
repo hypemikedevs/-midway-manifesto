@@ -1,3 +1,6 @@
+import { issue, bindIssue, film } from "./issue.js";
+import { lake, startLake } from "./lake.js";
+let releaseBook;
 import { play } from "./game.js";
 import { toggleSound, tone } from "./audio.js";
 const $ = (s) => document.querySelector(s);
@@ -40,7 +43,7 @@ const categories = [
   "Newsroom",
   "History",
   "Hail Mary",
-  "Original issue",
+  "Playoff atlas",
 ];
 const link = (i) => `<a href="#${routes[i]}">${names[i]}</a>`;
 $("header nav").innerHTML = [0, 1, 2, 3, 7].map(link).join("");
@@ -60,10 +63,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const read = async (path) => (await fetch("./data/" + path + ".json")).json();
-let c, w, reports;
+let c, w, reports, faces;
 try {
-  [c, w, reports] = await Promise.all(
-    ["club", "week", "edition-2026-12-21"].map(read),
+  [c, w, reports, faces] = await Promise.all(
+    ["club", "week", "edition-2026-12-21", "portraits"].map(read),
   );
 } catch (e) {
   main.innerHTML = "<p>Edition unavailable. Reconnect and reload.</p>";
@@ -139,6 +142,8 @@ function tunnel() {
       "--image",
       "url(" + images[[0, 2, 3][index]] + ")",
     );
+    $(".hero video")?.remove();
+    if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
       `<div class="label">Chicago Bears Fan Universe</div><h1>${a}<br><em>${b}</em></h1><p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
     $(".pager span").innerHTML =
@@ -204,22 +209,28 @@ function field() {
  <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`;
 }
 function portraits() {
+  const rows = c.roster.Active.slice(1);
   const leaders = [
     ["Passing", 0, 3],
     ["Receiving", 1, 2],
     ["Rushing", 0, 2],
   ];
   return (
-    '<div class="portraits">' +
-    leaders
-      .map(([category, row, col], i) => {
-        const player = c.stats[category][row + 1];
-        if (player[0] !== ["Caleb Williams", "Rome Odunze", "D'Andre Swift"][i])
-          return "";
-        return `<figure><img src="art/player${i}.webp" alt=""><figcaption>${player[0]}<br><b>${player[col]} YDS</b> • ${category}</figcaption></figure>`;
+    '<div class="railTitle"><h2>Player gallery</h2><i></i><button aria-label="Previous players">' +
+    arrow +
+    '</button><button aria-label="Next players">' +
+    arrow +
+    '</button></div><div class="portraits" tabindex="0" role="region" aria-label="Active players">' +
+    faces
+      .map((name, i) => {
+        const player = rows.find((r) => r[0] === name);
+        if (!player) return "";
+        const [cat, row, col] = leaders[i] || [];
+        const stat = cat && c.stats[cat][row + 1];
+        return `<figure><img loading="lazy" src="art/${i < 3 ? "player" + i : "face" + (i - 3)}.webp" alt=""><figcaption>${esc(name)}<br><b>#${player[1]} • ${player[2]}</b> ${stat && stat[0] === name ? stat[col] + " YDS" : esc(player[7])}</figcaption></figure>`;
       })
       .join("") +
-    "</div>"
+    '</div><p class="date">Illustrated portraits • Active roster</p>'
   );
 }
 function hall() {
@@ -259,6 +270,9 @@ function selectTab(i) {
   if (!i)
     $("input").oninput = (e) => {
       const q = e.target.value.trim().toLowerCase();
+      document
+        .querySelectorAll(".portraits figure")
+        .forEach((f) => (f.hidden = !f.textContent.toLowerCase().includes(q)));
       for (const d of document.querySelectorAll("details")) {
         for (const r of d.querySelectorAll("tbody tr"))
           r.hidden = ![...r.cells]
@@ -290,50 +304,13 @@ function war() {
     source(w.race, "Chicago Bears playoff scenarios")
   );
 }
-function reader() {
-  return '<div class="book"><div><button>← Back</button><output></output><button>Next →</button></div><img alt=""></div>';
-}
-function turnBook() {
-  let page = 0,
-    x;
-  const img = $(".book img");
-  function turn(n) {
-    page = Math.max(0, Math.min(6, n));
-    img.src = page ? "page" + page + ".jpg" : "cover.jpg";
-    $("output").textContent = img.alt = page
-      ? "Page " + page + " of 6"
-      : "Cover";
-    $(".book button").disabled = !page;
-    $(".book button:last-child").disabled = page === 6;
-    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
-      img.animate(
-        [
-          { transform: "perspective(900px) rotateY(-40deg)", opacity: 0.4 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 360 },
-      );
-  }
-  turn(0);
-  $(".book button").onclick = () => turn(page - 1);
-  $(".book button:last-child").onclick = () => turn(page + 1);
-  img.ontouchstart = (e) => (x = e.touches[0].clientX);
-  img.ontouchend = (e) => {
-    let dx = x - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 55) turn(page + Math.sign(dx));
-  };
-  document.onkeydown = (e) => {
-    if (e.key.startsWith("Arrow") && ["Left", "Right"].includes(e.key.slice(5)))
-      turn(page + (e.key === "ArrowRight" ? 1 : -1));
-  };
-}
 const pages = [
   null,
   field,
   hall,
   war,
   () =>
-    `<h2>From the grill to the grandstand</h2><p>Start with the skyline at Adler Planetarium. Follow the water west past the Shedd Aquarium, then turn south for the stadium colonnades. On a winter Sunday the last stretch smells like charcoal and grilled onions.</p><h3>Tailgate roll call</h3>${["Navy & orange layers", "Hand warmers", "Italian beef & giardiniera", "Mobile tickets", "Portable charger"].map((s, i) => `<label class="row"><input type="checkbox" data-item="${i}"> ${s}</label>`).join("")}`,
+    `${lake()}<h2>The skyline walk</h2><p>Start with the skyline at Adler Planetarium. Follow the water west past the Shedd Aquarium, then turn south for the stadium colonnades. On a winter Sunday the last stretch smells like charcoal and grilled onions.</p><h3>Tailgate roll call</h3>${["Navy & orange layers", "Hand warmers", "Italian beef & giardiniera", "Mobile tickets", "Portable charger"].map((s, i) => `<label class="row"><input type="checkbox" data-item="${i}"> ${s}</label>`).join("")}`,
   () =>
     "<h2>From Halas Hall</h2>" +
     c.news
@@ -355,12 +332,12 @@ const pages = [
   () =>
     w.years
       .map(
-        ([y, title, t]) =>
-          `<details open><summary>${y} • ${title}</summary><p>${t}</p></details>`,
+        ([y, title, t], j) =>
+          `<details open><summary>${y} • ${title}</summary><img class="memory" src="art/story${j}.webp" alt="Illustrated scene from ${y}"><p>${t}</p></details>`,
       )
       .join("") + source(w.history, "Pro Football Hall of Fame"),
   () => '<section id="game"></section>',
-  reader,
+  () => issue(c, w, reports),
 ];
 function clock() {
   const el = $("#clock");
@@ -378,6 +355,8 @@ function clock() {
       : "Kickoff time passed";
 }
 function render() {
+  releaseBook?.();
+  releaseBook = null;
   const i = Math.max(0, routes.indexOf(location.hash.slice(1)));
   document.onkeydown = null;
   menu(false);
@@ -393,16 +372,26 @@ function render() {
   if (!i) tunnel();
   else
     main.innerHTML = `<article><div class="banner" style="--image:url(${images[i]})"><div class="label">${categories[i]}</div><h1>${names[i]}</h1></div><div class="content">${[1, 2, 3, 5].includes(i) ? '<p class="date">Snapshot • ' + ([1, 3].includes(i) ? w.date : c.date) + "</p>" : ""}${pages[i]()}</div></article>`;
-  if (i === 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $(".banner").insertAdjacentHTML(
-      "afterbegin",
-      '<video src="art/lights.mp4" muted autoplay playsinline loop aria-hidden="true"></video>',
-    );
+  if (i === 1 || i === 8) $(".banner").insertAdjacentHTML("afterbegin", film());
+  if (i === 4) startLake(tone);
+  if (i === 8) {
+    $("article").classList.add("publication");
+    releaseBook = bindIssue();
   }
   if (i === 2) {
     document
       .querySelectorAll(".tabs button")
       .forEach((b, n) => (b.onclick = () => selectTab(n)));
+    document
+      .querySelectorAll(".railTitle button")
+      .forEach(
+        (b, n) =>
+          (b.onclick = () =>
+            $(".portraits").scrollBy({
+              left: (n ? 1 : -1) * $(".portraits").clientWidth,
+              behavior: "smooth",
+            })),
+      );
     selectTab(0);
   }
   if (i === 4)
@@ -413,7 +402,7 @@ function render() {
         localStorage.setItem(key, box.checked ? "yes" : "no");
     });
   if (i === 7) play($("#game"), tone);
-  if (i === 8) turnBook();
+
   clock();
   scrollTo(0, 0);
   main.focus({ preventScroll: true });
