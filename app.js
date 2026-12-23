@@ -357,7 +357,11 @@ function clock() {
 function render() {
   releaseBook?.();
   releaseBook = null;
-  const i = Math.max(0, routes.indexOf(location.hash.slice(1)));
+  const openDuel = location.hash === "#lake/chug";
+  const i = Math.max(
+    0,
+    routes.indexOf(openDuel ? "lake" : location.hash.slice(1)),
+  );
   document.onkeydown = null;
   menu(false);
   document.title = names[i] + " | Midway Manifesto";
@@ -404,6 +408,7 @@ function render() {
   clock();
   scrollTo(0, 0);
   main.focus({ preventScroll: true });
+  if (openDuel) $(".duel").scrollIntoView({ block: "center" });
 }
 window.onhashchange = render;
 render();
@@ -418,9 +423,11 @@ if ("serviceWorker" in navigator) {
   workers
     .register("./sw.js", { updateViaCache: "none" })
     .then((registration) => {
-      document.addEventListener("visibilitychange", () => {
+      const checkForUpdate = () => {
         if (!document.hidden && navigator.onLine)
           registration.update().catch(() => {});
-      });
+      };
+      document.addEventListener("visibilitychange", checkForUpdate);
+      window.addEventListener("online", checkForUpdate);
     });
 }

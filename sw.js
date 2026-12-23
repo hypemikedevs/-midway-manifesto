@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.1.3";
+const version = prefix + "3.1.4-chug.1";
 const assets = [
   "./",
   "index.html",
@@ -20,6 +20,8 @@ const assets = [
   "edition.css",
   "issue.js",
   "lake.js",
+  "art/chug.mp4",
+  "art/champ.webp",
   "vendor/flip.js",
   "data/portraits.json",
   "art/stadium.mp4",

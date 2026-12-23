@@ -115,26 +115,125 @@
   max-width: 680px;
   padding-top: 18px;
 }
+
+.duel-title,
 .race {
-  display: grid;
-  grid-template-columns: 45px 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 5%;
 }
-progress {
+.content .duel-title h2 {
+  font-size: clamp(36px, 6vw, 54px);
+  transform: skew(-5deg);
+}
+.stopwatch {
+  font: 700 clamp(16px, 3vw, 22px) monospace;
+  color: #ff864e;
+}
+.faceoff {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 12px 0 20px;
+  background: #091626 url(art/story5.webp) center/cover;
+}
+.faceoff video,
+.faceoff .win,
+.faceoff .win img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  accent-color: var(--orange);
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  pointer-events: none;
 }
-progress:last-child {
-  accent-color: #60bfff;
+.faceoff video + video {
+  mask-image: linear-gradient(90deg, transparent 49%, black 54%);
+}
+.win strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 12% 0 3%;
+  text-align: center;
+  font:
+    clamp(32px, 8vw, 62px)/1 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 #8a310d;
+  background: linear-gradient(transparent, #030b19ea);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .win strong {
+    animation: salute 0.35s ease-out;
+  }
+}
+@keyframes salute {
+  from {
+    transform: translateY(55%);
+    opacity: 0;
+  }
+}
+.race > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 7px;
+  color: #ff8245;
+}
+.race > div + div {
+  color: #77c8ff;
+}
+.race b {
+  font: 20px Anton;
+  text-transform: uppercase;
+}
+.race span {
+  font: bold 12px monospace;
+  color: #fff;
+}
+.race progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: none;
+  border-radius: 4px;
+  background: #223146;
+  overflow: hidden;
+  color: inherit;
+}
+.race progress::-webkit-progress-bar {
+  background: #223146;
+}
+.race progress::-webkit-progress-value {
+  background: currentColor;
+}
+.race progress::-moz-progress-bar {
+  background: currentColor;
+}
+.duel #result {
+  display: block;
+  min-height: 3.4em;
+  font-size: 14px;
+  text-align: center;
+  color: #d1dfef;
 }
 #tap {
   width: 100%;
-  font-size: 20px;
+  font: 23px Anton;
+  letter-spacing: 1.2px;
   user-select: none;
-  margin: 14px 0;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  margin: 20px 0 10px;
 }
 #tap:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 .book {
   max-width: 520px;
@@ -244,9 +343,21 @@ progress:last-child {
     font-size: 36px;
   }
 }
-.plate-arrival {--plate:url(art/arrival.webp)}
-.plate-0 {--plate:url(art/0.webp)}
-.plate-1 {--plate:url(art/1.webp)}
-.plate-2 {--plate:url(art/2.webp)}
-.plate-3 {--plate:url(art/3.webp)}
-.plate-scene1 {--plate:url(art/scene1.webp)}
+.plate-arrival {
+  --plate: url(art/arrival.webp);
+}
+.plate-0 {
+  --plate: url(art/0.webp);
+}
+.plate-1 {
+  --plate: url(art/1.webp);
+}
+.plate-2 {
+  --plate: url(art/2.webp);
+}
+.plate-3 {
+  --plate: url(art/3.webp);
+}
+.plate-scene1 {
+  --plate: url(art/scene1.webp);
+}
