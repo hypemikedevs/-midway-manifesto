@@ -203,7 +203,10 @@ function recap() {
  ${reports.plays.map(([time, play, score]) => `<div class="scoring"><time>${time}</time><span>${esc(play)}</span><b>${score}</b></div>`).join("")}
  <h3>Inside the win</h3>
  <p>${reports.inside}</p>
- ${table(reports.team)}<details><summary>Chicago player box score</summary>${panels(reports.box)}</details>${source(reports.url, "ESPN box score")}
+ ${table(reports.team)}
+ <h3>23:07 off the clock</h3>
+ <p>All three Bears touchdowns came on drives of at least 12 plays. The longest went 94 yards before Williams found Odunze from the one.</p>
+ ${table(reports.drives)}${source(reports.pbp, "ESPN play-by-play")}<details><summary>Chicago player box score</summary>${panels(reports.box)}</details>${source(reports.url, "ESPN box score")}
  <hr class="divider">`;
 }
 function field() {
@@ -299,6 +302,9 @@ function war() {
   return (
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
     table([["Club", "W", "L"], ...reports.north]) +
+    "<h3>Chicago through 15 games</h3>" +
+    table(reports.splits) +
+    source(reports.standings, "NFL standings") +
     "<h3>Clinching & rooting guide</h3><p>" +
     w.guide +
     "</p><p>" +

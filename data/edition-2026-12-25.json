@@ -604,5 +604,53 @@
   "teamNames": [
     "Chicago",
     "Green Bay"
+  ],
+  "drives": [
+    [
+      "TD drive",
+      "Plays",
+      "Yards",
+      "Time"
+    ],
+    [
+      "Odunze • 1 yd catch",
+      17,
+      94,
+      "8:43"
+    ],
+    [
+      "Swift • 1 yd run",
+      12,
+      49,
+      "7:39"
+    ],
+    [
+      "Swift • 19 yd run",
+      15,
+      75,
+      "6:45"
+    ],
+    [
+      "Total",
+      44,
+      218,
+      "23:07"
+    ]
+  ],
+  "splits": [
+    [
+      "Home",
+      "Road",
+      "NFC",
+      "North",
+      "Net pts"
+    ],
+    [
+      "7–1",
+      "5–2",
+      "8–2",
+      "2–2",
+      "+89"
+    ]
   ]
 }
