@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.1.4-chug.1";
+const version = prefix + "3.2.0-christmas";
 const assets = [
   "./",
   "index.html",
@@ -22,6 +22,8 @@ const assets = [
   "lake.js",
   "art/chug.mp4",
   "art/champ.webp",
+  "art/clinch.webp",
+  "art/grated.webp",
   "vendor/flip.js",
   "data/portraits.json",
   "art/stadium.mp4",
@@ -34,7 +36,7 @@ const assets = [
   ...["arrival", 0, 1, 2, 3, "scene0", "scene1", "scene2"].map(
     (f) => "art/" + f + ".webp",
   ),
-  ...["club", "week", "edition-2026-12-21"].map((f) => "data/" + f + ".json"),
+  ...["club", "week", "edition-2026-12-25"].map((f) => "data/" + f + ".json"),
 ];
 self.addEventListener("install", (e) =>
   e.waitUntil(

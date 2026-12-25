@@ -361,3 +361,127 @@
 .plate-scene1 {
   --plate: url(art/scene1.webp);
 }
+.plate-clinch {
+  --plate: url(art/clinch.webp);
+}
+.finalScore {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  font: clamp(38px, 4.3vw, 68px)/1 Anton;
+  margin-top: 0.38em;
+  text-shadow: 0 2px 8px #000;
+}
+.finalScore b {
+  font-size: 0.45em;
+  letter-spacing: 0.08em;
+  color: #ff8a45;
+}
+.finalScore b:last-child {
+  color: #e0e7f3;
+}
+.finalScore span {
+  color: #aec1cf;
+  font-size: 0.64em;
+}
+#copy .finalScore + p {
+  margin: 12px 0 22px;
+}
+.recap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+.recap .scroll td:last-child {
+  min-width: 0;
+  color: #ff915f;
+  font-weight: bold;
+}
+.recap td,
+.recap th {
+  padding: 10px 7px;
+}
+.grated {
+  display: block;
+  max-width: 450px;
+  margin: auto;
+  text-align: center;
+  color: #ff9663;
+  font-weight: bold;
+}
+.grated img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.stars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 22px;
+}
+.stars > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  font-size: 14px;
+}
+.stars img {
+  width: 27%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.stars strong {
+  display: block;
+  color: #ff824c;
+  font: 25px Anton;
+}
+.stars b {
+  font-size: 16px;
+}
+.scoring {
+  display: grid;
+  grid-template-columns: 6em 1fr 3.5em;
+  align-items: center;
+  padding: 14px 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.scoring time {
+  color: #b7c6dc;
+  font-size: 13px;
+}
+.scoring b {
+  font: 22px Anton;
+  text-align: right;
+  color: #ff824c;
+}
+.divider {
+  border: 0;
+  border-top: 2px solid var(--orange);
+  margin: 34px 0;
+}
+@media (max-width: 720px) {
+  .stars,
+  .recap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scoring {
+    font-size: 14px;
+  }
+  .hero:has(.finalScore):before {
+    background-position:
+      center,
+      83% top;
+  }
+  .hero:has(.finalScore) h1 {
+    font-size: min(15vw, 85px);
+  }
+  .hero:has(.finalScore) {
+    height: clamp(580px, 75svh, 750px);
+  }
+}

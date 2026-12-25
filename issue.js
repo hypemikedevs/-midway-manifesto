@@ -20,9 +20,9 @@ export function issue(c, w, reports) {
   const spread = games.map((g) => g[2] - g[3]);
   const pages = [
     [
-      "arrival",
+      "clinch",
       "Midway<br>Manifesto",
-      `<p>Monsters Unleashed</p><strong>${w.seeds.find((r) => r[0] === "Chicago")[1]}</strong><p>The road to the postseason</p>`,
+      `<p>${reports.issue} • CHI ${reports.quarters[1][5]} – GB ${reports.quarters[2][5]}</p><strong>${w.seeds.find((r) => r[0] === "Chicago")[1]}</strong><p>${w.clinched}</p>`,
     ],
     [
       "0",
@@ -33,7 +33,7 @@ export function issue(c, w, reports) {
       "1",
       "The North",
       bars(reports.north.map(([name, win]) => [name, win])) +
-        "<p>Wins • Chicago holds the head-to-head edge over Detroit.</p>",
+        `<p>Wins • ${w.tiebreak}</p>`,
     ],
     [
       "2",
@@ -41,12 +41,9 @@ export function issue(c, w, reports) {
       bars(
         w.comparison[0]
           .slice(1)
-          .map((name, i) => [
-            name,
-            Number(w.comparison[2][i + 1].replace(",", "")),
-          ]),
+          .map((name, i) => [name, Number(w.comparison[2][i + 1])]),
       ) +
-        "<p>Rushing yards • " +
+        "<p>Rushing yards per game • " +
         w.keys[0] +
         "</p>",
     ],
@@ -71,7 +68,7 @@ export function issue(c, w, reports) {
           .sort((a, b) => b[2] - a[2])
           .slice(0, 3)
           .map((r) => [r[0], +r[2]]),
-      ) + "<p>Receiving yards • Top three targets by yardage</p>",
+      ) + "<p>Receiving yards • Season leaders</p>",
     ],
     [
       "0",

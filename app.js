@@ -28,7 +28,7 @@ const names = [
   "The Manifesto",
 ];
 const images = [
-  "art/arrival.webp",
+  "art/clinch.webp",
   ...["0", "1", "2", "3", "scene0", "scene1", "scene2"].map(
     (i) => "art/" + i + ".webp",
   ),
@@ -66,7 +66,7 @@ const read = async (path) => (await fetch("./data/" + path + ".json")).json();
 let c, w, reports, faces;
 try {
   [c, w, reports, faces] = await Promise.all(
-    ["club", "week", "edition-2026-12-21", "portraits"].map(read),
+    ["club", "week", "edition-2026-12-25", "portraits"].map(read),
   );
 } catch (e) {
   main.innerHTML = "<p>Edition unavailable. Reconnect and reload.</p>";
@@ -102,19 +102,13 @@ const arrow =
 const pad = (n) => String(n).padStart(2, "0");
 const slides = [
   [
-    "Monsters",
-    "Unleashed",
-    "One City. One Team. One Obsession.",
+    "Playoff",
+    "Bound",
+    w.seeds.find(([name]) => name === "Chicago")[1] + " • " + w.status,
     1,
-    "Enter Soldier Field",
+    "Relive the win",
   ],
-  [
-    "The North",
-    "Awaits",
-    "Every seed. Every matchup. Every path.",
-    3,
-    "The War Room",
-  ],
+  [w.opponent, "Is next", w.nextLine, 3, "The War Room"],
   [
     "Fourth &",
     "Forever",
@@ -145,7 +139,7 @@ function tunnel() {
     $(".hero video")?.remove();
     if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
-      `<div class="label">Chicago Bears Fan Universe • 3.1</div><h1>${a}<br><em>${b}</em></h1><p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+      `<div class="label">${index === 0 ? reports.heading + " • Final" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
     $(".pager span").innerHTML =
       pad(index + 1) +
       ' <i style="--progress:' +
@@ -195,6 +189,23 @@ function tunnel() {
   }
   requestAnimationFrame(snow);
 }
+function poster() {
+  return '<a class="grated" href="art/grated.webp" target="_blank" rel="noopener"><img src="art/grated.webp" alt="Cheese fully grated. Bear down! Lions are next!"><span>Open full poster</span></a>';
+}
+function recap() {
+  return `<section class="recap"><div><small>Christmas Day • Soldier Field</small>
+ <h2>${reports.teamNames.map((name, i) => name + " " + reports.quarters[i + 1][5]).join(" • ")}</h2>
+ ${table(reports.quarters)}
+ <h3>One stop. Two knees.</h3><p>${reports.story}</p>
+ ${source(reports.pbp, "Final drive")}${source(reports.clinch, "Playoff berth confirmed")}</div>${poster()}</section>
+ <h3>Game balls</h3><section class="stars">${reports.stars.map(([name, num, line]) => `<div><img src="art/${faces.indexOf(name) < 3 ? "player" + faces.indexOf(name) : "face" + (faces.indexOf(name) - 3)}.webp" alt=""><div><b>${name}</b><strong>${num}</strong>${line}</div></div>`).join("")}</section>
+ <h3>How the lead changed</h3><small>Score • Chicago first</small>
+ ${reports.plays.map(([time, play, score]) => `<div class="scoring"><time>${time}</time><span>${esc(play)}</span><b>${score}</b></div>`).join("")}
+ <h3>Inside the win</h3>
+ <p>${reports.inside}</p>
+ ${table(reports.team)}<details><summary>Chicago player box score</summary>${panels(reports.box)}</details>${source(reports.url, "ESPN box score")}
+ <hr class="divider">`;
+}
 function field() {
   const day = new Date(w.kickoff).toLocaleString("en-US", {
     timeZone: "America/Chicago",
@@ -204,9 +215,12 @@ function field() {
     hour: "numeric",
     minute: "2-digit",
   });
-  return `<small>Week ${w.week} • ${day} CT</small><h2>Chicago vs ${w.opponent}</h2><div id="clock"></div><p>${w.broadcast}</p>${source(w.weather, w.forecast + " • NWS " + w.date)}
- <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${table(w.comparison)}${source(c.urls.stats, "Chicago")}${source(w.packers, "Green Bay")}
- <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`;
+  return (
+    recap() +
+    `<small>Up next • Week ${w.week} • ${day} CT</small><h2>Chicago vs ${w.opponent}</h2><div id="clock"></div><p>${w.broadcast}</p>${source(w.weather, w.forecast + " • NWS " + w.date)}
+ <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${table(w.comparison)}${source(c.urls.stats, "Chicago")}${source(w.opponentSource, w.opponent)}
+ <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`
+  );
 }
 function portraits() {
   const rows = c.roster.Active.slice(1);
@@ -249,22 +263,19 @@ function selectTab(i) {
       "</p>" +
       panels(c.depth) +
       source(c.urls.depth, "Club depth chart"),
-    (c.injury.length
-      ? c.injury.map(table).join("")
-      : "<p>No official practice participation or game designations published in this snapshot.</p>") +
-      source(c.urls.injury, "Official injury report") +
-      "<h3>Media reports • " +
-      reports.date +
-      "</h3><p>" +
-      reports.note +
-      "</p>" +
-      table([["Player", "Issue", "Report"], ...reports.injuries]) +
-      source(reports.sources[1], "Windy City Gridiron"),
-    table(w.metrics) +
+    "<h2>Week 16 • Final injury report</h2><p>Practice participation and pregame status for December 25. Detroit week designations are pending.</p><p>DNP · Did not practice &nbsp; LP · Limited &nbsp; FP · Full &nbsp; (–) · No designation</p>" +
+      c.injury
+        .map((rows, i) => "<h3>" + reports.teamNames[i] + "</h3>" + table(rows))
+        .join("") +
+      source(c.urls.injury, "Official injury report"),
+    "<h2>Through Week 16</h2><p>Season totals include the Christmas final. Rankings are calculated from league yardage tables and the final box score, before the remaining Week 16 games.</p>" +
+      table(w.metrics) +
       Object.entries(w.sources)
         .map(([k, url]) => source(url, k))
         .join("") +
       source(c.urls.stats, "Team statistics") +
+      source(reports.url, "Week 16 additions") +
+      "<p>Season tables cover players listed by the club entering Week 16. Dashes mark unconfirmed totals.</p>" +
       panels(c.stats),
   ][i];
   if (!i)
@@ -286,7 +297,7 @@ function selectTab(i) {
 function war() {
   const seed = (n) => n + " • " + w.seeds[n - 1][0];
   return (
-    "<h2>NFC North</h2>" +
+    "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
     table([["Club", "W", "L"], ...reports.north]) +
     "<h3>Clinching & rooting guide</h3><p>" +
     w.guide +
@@ -301,7 +312,8 @@ function war() {
       ["Seed", "Club", "Record"],
       ...w.seeds.map((r, i) => [i + 1, ...r]),
     ]) +
-    source(w.race, "Chicago Bears playoff scenarios")
+    source(w.race, "Chicago Bears playoff scenarios") +
+    source(reports.standings, "NFL standings")
   );
 }
 const pages = [
@@ -312,6 +324,12 @@ const pages = [
   () =>
     `${lake()}<h2>The skyline walk</h2><p>Start with the skyline at Adler Planetarium. Follow the water west past the Shedd Aquarium, then turn south for the stadium colonnades. On a winter Sunday the last stretch smells like charcoal and grilled onions.</p><h3>Tailgate roll call</h3>${["Navy & orange layers", "Hand warmers", "Italian beef & giardiniera", "Mobile tickets", "Portable charger"].map((s, i) => `<label class="row"><input type="checkbox" data-item="${i}"> ${s}</label>`).join("")}`,
   () =>
+    "<small>Christmas at Soldier Field</small><h2>Back to the playoffs</h2><p>" +
+    reports.history +
+    "</p><p>" +
+    reports.story +
+    "</p>" +
+    source(reports.pbp, "Play by play") +
     "<h2>From Halas Hall</h2>" +
     c.news
       .map(
@@ -330,12 +348,22 @@ const pages = [
     table([["Date", "Move"], ...c.moves.slice(1)]) +
     source(c.urls.moves, "Transactions"),
   () =>
+    '<div class="recap"><div><small>December 25, 2026</small><h2>Cheese fully grated</h2><p>' +
+    reports.history +
+    "</p><p>" +
+    reports.story +
+    "</p>" +
+    source(reports.clinch, "Bears archive") +
+    "</div>" +
+    poster() +
+    "</div>" +
     w.years
       .map(
         ([y, title, t], j) =>
           `<details open><summary>${y} • ${title}</summary><img class="memory" src="art/story${j}.webp" alt="Illustrated scene from ${y}"><p>${t}</p></details>`,
       )
-      .join("") + source(w.history, "Pro Football Hall of Fame"),
+      .join("") +
+    source(w.history, "Pro Football Hall of Fame"),
   () => '<section id="game"></section>',
   () => issue(c, w, reports),
 ];
