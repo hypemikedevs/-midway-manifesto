@@ -1,5 +1,6 @@
 from playwright.sync_api import sync_playwright
-import sys
+import sys, json
+from pathlib import Path
 url=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4200/-midway-manifesto/'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -26,7 +27,12 @@ with sync_playwright() as p:
  print('Map & duel passed')
  page.goto(url+'#hall')
  page.wait_for_selector('figure')
- assert page.locator('.portraits figure').count()==55
+ data=Path(__file__).resolve().parents[1]/'data'
+ active={row[0] for row in json.loads((data/'club.json').read_text())['roster']['Active'][1:]}
+ expected=[name for name in json.loads((data/'portraits.json').read_text()) if name in active]
+ actual=page.locator('.portraits figcaption').evaluate_all('els=>els.map(e=>e.firstChild.textContent)')
+ assert expected and actual==expected
+ print('Active portraits',len(actual))
  page.goto(url+'#manifesto')
  page.wait_for_selector('.turn')
  page.wait_for_timeout(600)
