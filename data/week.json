@@ -1,52 +1,168 @@
 {
-  "date": "2026-12-21",
-  "week": 16,
-  "kickoff": "2026-12-25T12:00:00-06:00",
-  "opponent": "Green Bay",
-  "broadcast": "Netflix • ESPN Chicago • WVIV",
-  "forecast": "Christmas Day forecast • Mostly sunny, high near 35°F",
+  "date": "2026-12-25",
+  "week": 17,
+  "kickoff": "2027-01-03T15:25:00-06:00",
+  "opponent": "Detroit",
+  "broadcast": "Soldier Field • FOX • ESPN Chicago • WVIV",
+  "forecast": "January 3 is outside the current forecast window. Check NWS",
   "weather": "https://forecast.weather.gov/MapClick.php?lat=41.8623&lon=-87.6167",
   "comparison": [
-    ["Through 14 games", "Chicago", "Green Bay"],
-    ["Total offense (yd)", "5,326", "4,810"],
-    ["Rushing (yd)", "1,890", "1,116"],
-    ["Rushing allowed (yd)", "1,566", "1,817"],
-    ["Third down", "85/192 · 44.3%", "66/174 · 37.9%"],
-    ["Opponent third down", "47/166", "82/186"]
+    [
+      "Per game",
+      "Chicago (15)",
+      "Detroit (14)"
+    ],
+    [
+      "Offense • yd",
+      "370.3",
+      "391.7"
+    ],
+    [
+      "Rush • yd",
+      "134.2",
+      "135.3"
+    ],
+    [
+      "Defense • yd",
+      "336.3",
+      "329.0"
+    ],
+    [
+      "Rush allowed",
+      "106.6",
+      "91.5"
+    ],
+    [
+      "Points",
+      "27.1",
+      "28.6"
+    ],
+    [
+      "Points allowed",
+      "21.1",
+      "22.8"
+    ],
+    [
+      "Third down",
+      "90/206 · 43.7%",
+      "67/168 · 39.9%"
+    ]
   ],
-  "packers": "https://www.packers.com/team/stats/",
   "keys": [
-    "Run at Green Bay early. The Packers have allowed 1,817 rushing yards. Force a safety down before taking a shot off play action.",
-    "Keep the Packers behind the sticks. Chicago has held opponents to 47 conversions in 166 third downs."
+    "Stay ahead of the chains. Detroit allows just 91.5 rushing yards per game. Mix short throws with early runs to keep third downs manageable.",
+    "Make Detroit settle for three. The Lions average 391.7 yards per game, but Chicago just held Green Bay to one touchdown on three red-zone trips."
   ],
   "metrics": [
-    ["Chicago", "2026"],
-    ["Offense • yards/game", "4th"],
-    ["Defense • yards allowed/game", "19th"],
-    ["Turnover differential", "0"],
-    ["Red zone TD", "30/51 · 58.8%"],
-    ["Third down", "85/192 · 44.3%"]
+    [
+      "Chicago",
+      "15 games"
+    ],
+    [
+      "Offense • yd/game",
+      "370.3 • 6th"
+    ],
+    [
+      "Defense • yd allowed/game",
+      "336.3 • 20th"
+    ],
+    [
+      "Turnover differential",
+      "+1"
+    ],
+    [
+      "Points for / against",
+      "406 / 317"
+    ],
+    [
+      "Fourth down",
+      "17/28 · 60.7%"
+    ],
+    [
+      "Red zone TD",
+      "33/54 · 61.1%"
+    ],
+    [
+      "Third down",
+      "90/206 · 43.7%"
+    ]
   ],
   "sources": {
     "Offense": "https://www.footballdb.com/stats/teamstat.html?group=O&cat=T",
     "Defense": "https://www.footballdb.com/stats/teamstat.html?group=D&cat=T",
-    "Red zone": "https://www.statmuse.com/nfl/ask/bears-red-zone-touchdown-percentage-this-season"
+    "Red zone": "https://www.statmuse.com/nfl/ask/bears-red-zone-touchdown-percentage-this-season",
+    "Yards": "https://www.statmuse.com/nfl/ask/nfl-team-yards-per-game-this-season",
+    "Yards allowed": "https://www.statmuse.com/nfl/ask/nfl-team-yards-allowed-per-game-this-season",
+    "Punt returns": "https://www.statmuse.com/nfl/ask/kalif-raymond-punt-return-yards-this-season"
   },
   "depthDate": "2026-12-16",
   "race": "https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division",
   "seeds": [
-    ["San Francisco", "13–1"],
-    ["Chicago", "11–3"],
-    ["New York Giants", "8–5–1"],
-    ["Carolina", "8–6"],
-    ["Detroit", "11–3"],
-    ["Minnesota", "10–4"],
-    ["Seattle", "9–5"],
-    ["Los Angeles Rams", "8–6"],
-    ["Green Bay", "8–6"],
-    ["Washington", "6–7–1"]
+    [
+      "San Francisco",
+      "13–1"
+    ],
+    [
+      "Chicago",
+      "12–3"
+    ],
+    [
+      "New York Giants",
+      "8–5–1"
+    ],
+    [
+      "Carolina",
+      "8–6"
+    ],
+    [
+      "Detroit",
+      "11–3"
+    ],
+    [
+      "Minnesota",
+      "10–4"
+    ],
+    [
+      "Seattle",
+      "9–5"
+    ],
+    [
+      "Los Angeles Rams",
+      "8–6"
+    ],
+    [
+      "Green Bay",
+      "8–7"
+    ],
+    [
+      "Washington",
+      "6–7–1"
+    ],
+    [
+      "Tampa Bay Buccaneers",
+      "5–9"
+    ],
+    [
+      "Dallas Cowboys",
+      "5–9"
+    ],
+    [
+      "Atlanta Falcons",
+      "4–10"
+    ],
+    [
+      "Arizona Cardinals",
+      "4–10"
+    ],
+    [
+      "New Orleans Saints",
+      "4–10"
+    ],
+    [
+      "Philadelphia Eagles",
+      "4–11"
+    ]
   ],
-  "guide": "Beat Green Bay to clinch a playoff berth. Pull for Detroit to lose to give Chicago room atop the North. Chicago owns the head-to-head edge after a 39–35 win in Detroit. A January 3 win locks in that tiebreaker.",
+  "guide": "Chicago has clinched a playoff berth. The North is still open. Root for the Giants against Detroit on Monday and Kansas City against San Francisco on Sunday. Chicago leads Detroit by half a game and holds the head-to-head edge after winning 39–35 on Thanksgiving. A January 3 win would complete the sweep.",
   "ties": "For two teams in the division, start with head-to-head, then division record, common games and conference record, followed by strength of victory and strength of schedule.",
   "history": "https://www.profootballhof.com/teams/chicago-bears/",
   "years": [
@@ -75,5 +191,10 @@
       "Back on top of the NFC",
       "Chicago won its second NFC championship. Devin Hester opened Super Bowl XLI with a kickoff return for a touchdown."
     ]
-  ]
+  ],
+  "opponentSource": "https://www.detroitlions.com/team/stats/",
+  "nextLine": "January 3 • Soldier Field • The race for the North",
+  "status": "First in the North • NFC No. 2",
+  "tiebreak": "Chicago holds the head-to-head edge over Detroit.",
+  "clinched": "Playoff berth clinched"
 }
