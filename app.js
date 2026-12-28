@@ -140,6 +140,18 @@ function tunnel() {
    )
    .join("")}</div></section>`;
   let index = 0;
+  const views = ["stadium", "downtown"];
+  const requested = location.hash.split("/")[1];
+  let view = views.includes(requested)
+    ? requested
+    : localStorage.getItem("loop-view");
+  function selectView(value) {
+    view = views.includes(value) ? value : views[0];
+    $(".hero").dataset.view = view;
+    document
+      .querySelectorAll(".homeViews button")
+      .forEach((b, i) => b.setAttribute("aria-pressed", view === views[i]));
+  }
   function scene(n) {
     index = (n + slides.length) % slides.length;
     const [a, b, line, d, cta] = slides[index];
@@ -150,7 +162,18 @@ function tunnel() {
     $(".hero video")?.remove();
     if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
-      `<div class="label">${index === 0 ? "Stay in the Loop! Bear Down!" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>FINAL • CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${d === 7 ? "arcade/hail" : routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+      `<div class="label">${index === 0 ? "Stay in the Loop! Bear Down!" : "Chicago Bears Fan Universe"}</div><div class="homeTitle"><h1>${a}<br><em>${b}</em></h1>${index === 0 ? '<div class="homeViews" role="group" aria-label="Home artwork"><button>Stadium</button><button>Downtown</button></div>' : ""}</div>${index === 0 ? `<div class="finalScore"><b>FINAL • CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${d === 7 ? "arcade/hail" : routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+    if (index === 0) {
+      selectView(view);
+      document.querySelectorAll(".homeViews button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            selectView(views[i]);
+            localStorage.setItem("loop-view", view);
+            history.replaceState(null, "", "#tunnel/" + view);
+          }),
+      );
+    }
     $(".pager span").innerHTML =
       pad(index + 1) +
       ' <i style="--progress:' +

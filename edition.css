@@ -953,3 +953,80 @@
       center top;
   }
 }
+.hero[data-view="stadium"] {
+  --home-art: url(art/stadium-loop.webp);
+}
+.hero[data-view="downtown"] {
+  --home-art: url(art/downtown-loop.webp);
+}
+.homeTitle {
+  position: relative;
+  width: fit-content;
+}
+.homeViews {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  display: flex;
+  gap: 3px;
+  border-radius: 24px;
+  background: #061323ed;
+  border: 1px solid #ffffff47;
+  padding: 3px;
+}
+.homeViews button {
+  border-radius: 22px;
+  padding: 0 13px;
+  height: 40px;
+  color: white;
+  font: bold 13px Arial;
+}
+.homeViews button[aria-pressed="true"] {
+  background: #ff7635;
+  color: #041024;
+}
+.hero[data-view]:has(.finalScore):before {
+  animation: none;
+  background:
+    linear-gradient(to right, #060d18 32%, transparent 52%),
+    var(--home-art) right top / 66% auto no-repeat;
+}
+.hero[data-view]:has(.finalScore) {
+  height: max(49vw, 540px);
+}
+@media (max-width: 1000px) {
+  .homeViews button {
+    font-size: 11px;
+    padding: 0 8px;
+    height: 36px;
+  }
+  .homeTitle {
+    width: min(100%, 42vw);
+  }
+}
+@media (max-width: 720px) {
+  .hero[data-view]:has(.finalScore) {
+    height: auto;
+    min-height: 0;
+    padding-top: min(71vw, 430px);
+  }
+  .hero[data-view]:has(.finalScore):before {
+    background: var(--home-art) center top/min(100%, 600px) auto no-repeat;
+    mask-image: linear-gradient(
+      black min(65vw, 390px),
+      transparent min(100vw, 600px)
+    );
+  }
+  .hero[data-view]:has(.finalScore) .pager {
+    top: 6px;
+    left: 8px;
+  }
+  .homeTitle {
+    width: 100%;
+  }
+  .homeViews button {
+    font-size: clamp(10px, 3vw, 14px);
+    padding: 0 2.1vw;
+    height: 38px;
+  }
+}
