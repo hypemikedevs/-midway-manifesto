@@ -15,15 +15,26 @@
   width: 9px;
   height: 9px;
 }
-#whatsNew:not([hidden]) {
-  width: 100%;
-  padding: 10px var(--edge);
-  background: #152946;
-  color: #ffd3b9;
-  font: bold 14px Arial;
-  justify-content: center;
+.sceneTitle {
+  position: relative;
+  width: fit-content;
 }
-#whatsNew[hidden],
+#whatsNew {
+  position: absolute;
+  top: 70%;
+  transform: translateY(-50%);
+  left: 55%;
+  min-height: 44px;
+  padding: 0 5px;
+  white-space: nowrap;
+  color: #ffac79;
+  font: bold clamp(12px, 3.4vw, 16px) Arial;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 8px #000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 #privacy[hidden] {
   display: none;
 }

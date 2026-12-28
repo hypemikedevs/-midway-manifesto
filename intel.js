@@ -234,11 +234,7 @@ export function initIntel(config, items) {
     save("seen", latest.id);
     bell.classList.remove("unread");
     bell.setAttribute("aria-label", "Loop Alerts");
-    $("#whatsNew").hidden = true;
     event("inbox_open");
   };
   $("#closeInbox").onclick = () => dialog.close();
-  $("#whatsNew").hidden = !unread;
-  $("#whatsNew").textContent = latest.title + " →";
-  $("#whatsNew").onclick = () => bell.click();
 }
