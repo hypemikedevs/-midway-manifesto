@@ -88,7 +88,8 @@ function loadPush() {
       try {
         await sdk.init({
           appId: service.oneSignalAppId,
-          serviceWorkerPath: "push/OneSignalSDKWorker.js",
+          serviceWorkerPath:
+            base.pathname.slice(1) + "push/OneSignalSDKWorker.js",
           serviceWorkerParam: { scope: base.pathname + "push/" },
           autoResubscribe: false,
           notifyButton: { enable: false },
@@ -140,10 +141,15 @@ export function initIntel(config, items) {
     "aria-label",
     unread ? "Bears inbox, new updates" : "Bears inbox",
   );
+  const escape = (value) =>
+    String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll('"', "&quot;");
   $("#stories").innerHTML = items
     .map(
       (m) =>
-        `<a href="#${m.route}"><small>${topics[m.topic]} • ${m.date}</small><h3>${m.title}</h3><p>${m.body}</p></a>`,
+        `<a href="${base.pathname}#${escape(m.route)}"><small>${topics[m.topic]} • ${escape(m.date)}</small><h3>${escape(m.title)}</h3><p>${escape(m.body)}</p></a>`,
     )
     .join("");
   $("#stories").onclick = () => dialog.close();
@@ -221,6 +227,7 @@ export function initIntel(config, items) {
   document.addEventListener("change", (e) => {
     if (e.target.closest(".sim")) event("scenario_change");
   });
+  dialog.addEventListener("keydown", (e) => e.stopPropagation());
   bell.onclick = () => {
     dialog.showModal();
     dialog.scrollTop = 0;

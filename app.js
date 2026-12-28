@@ -310,17 +310,17 @@ function selectTab(i) {
       panels(c.stats),
   ][i];
   if (!i)
-    $("input").oninput = (e) => {
+    $("#panel input").oninput = (e) => {
       const q = e.target.value.trim().toLowerCase();
       document
         .querySelectorAll(".portraits figure")
         .forEach((f) => (f.hidden = !f.textContent.toLowerCase().includes(q)));
-      for (const d of document.querySelectorAll("details")) {
+      for (const d of main.querySelectorAll("details")) {
         for (const r of d.querySelectorAll("tbody tr"))
           r.hidden = ![...r.cells]
             .slice(0, 3)
             .some((cell) => cell.textContent.toLowerCase().includes(q));
-        d.open = !!q || d === $("details");
+        d.open = !!q || d === $("#panel details");
         d.hidden = !d.querySelector("tbody tr:not([hidden])");
       }
     };
@@ -540,7 +540,7 @@ function render() {
     selectTab(0);
   }
   if (i === 4)
-    document.querySelectorAll("input").forEach((box) => {
+    main.querySelectorAll("input").forEach((box) => {
       const key = "tailgate" + box.dataset.item;
       box.checked = localStorage.getItem(key) === "yes";
       box.onchange = () =>
