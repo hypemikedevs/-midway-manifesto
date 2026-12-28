@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "week": 17,
   "kickoff": "2027-01-03T15:25:00-06:00",
   "opponent": "Detroit",
   "broadcast": "Soldier Field • FOX • ESPN Chicago • WVIV",
-  "forecast": "January 3 is outside the current forecast window. Check NWS",
+  "forecast": "Early outlook • Partly sunny, high near 48°F",
   "weather": "https://forecast.weather.gov/MapClick.php?lat=41.8623&lon=-87.6167",
   "comparison": [
     [
@@ -59,11 +59,11 @@
     ],
     [
       "Offense • yd/game",
-      "370.3 • 6th"
+      "370.3 • 5th"
     ],
     [
       "Defense • yd allowed/game",
-      "336.3 • 20th"
+      "336.3 • 18th"
     ],
     [
       "Turnover differential",
@@ -99,7 +99,7 @@
   "seeds": [
     [
       "San Francisco",
-      "13–1"
+      "13–2"
     ],
     [
       "Chicago",
@@ -111,7 +111,7 @@
     ],
     [
       "Carolina",
-      "8–6"
+      "9–6"
     ],
     [
       "Detroit",
@@ -119,15 +119,15 @@
     ],
     [
       "Minnesota",
-      "10–4"
+      "10–5"
     ],
     [
       "Seattle",
-      "9–5"
+      "10–5"
     ],
     [
       "Los Angeles Rams",
-      "8–6"
+      "8–7"
     ],
     [
       "Green Bay",
@@ -135,35 +135,35 @@
     ],
     [
       "Washington",
-      "6–7–1"
+      "7–7–1"
     ],
     [
       "Tampa Bay Buccaneers",
-      "5–9"
+      "6–9"
     ],
     [
       "Dallas Cowboys",
       "5–9"
     ],
     [
+      "New Orleans Saints",
+      "5–10"
+    ],
+    [
       "Atlanta Falcons",
-      "4–10"
+      "4–11"
     ],
     [
       "Arizona Cardinals",
-      "4–10"
-    ],
-    [
-      "New Orleans Saints",
-      "4–10"
+      "4–11"
     ],
     [
       "Philadelphia Eagles",
       "4–11"
     ]
   ],
-  "guide": "Chicago has clinched a playoff berth. The North is still open. Root for the Giants against Detroit on Monday and Kansas City against San Francisco on Sunday. Chicago leads Detroit by half a game and holds the head-to-head edge after winning 39–35 on Thanksgiving. A January 3 win would complete the sweep.",
-  "ties": "For two teams in the division, start with head-to-head, then division record, common games and conference record, followed by strength of victory and strength of schedule.",
+  "guide": "Pull for the Giants in Detroit on Monday. Beat the Lions at Soldier Field and Chicago wins the North either way. If Detroit wins Monday, the January 3 winner takes the division.",
+  "ties": "If New York wins Monday, Chicago could still lose to Detroit and win the North by beating Minnesota while Green Bay beats Detroit. A Bears–Lions split puts division record next in line.",
   "history": "https://www.profootballhof.com/teams/chicago-bears/",
   "years": [
     [
@@ -193,8 +193,139 @@
     ]
   ],
   "opponentSource": "https://www.detroitlions.com/team/stats/",
-  "nextLine": "January 3 • Soldier Field • The race for the North",
+  "nextLine": "Beat Detroit to win the NFC North",
   "status": "First in the North • NFC No. 2",
-  "tiebreak": "Chicago holds the head-to-head edge over Detroit.",
-  "clinched": "Playoff berth clinched"
+  "tiebreak": "Minnesota is out of the division race. Beat Detroit to clinch.",
+  "clinched": "Playoff berth clinched",
+  "stamp": "Dec 27 • 6:30 PM CT",
+  "north": [
+    [
+      "Chicago",
+      12,
+      3
+    ],
+    [
+      "Detroit",
+      11,
+      3
+    ],
+    [
+      "Minnesota",
+      10,
+      5
+    ],
+    [
+      "Green Bay",
+      8,
+      7
+    ]
+  ],
+  "raceBoard": {
+    "title": "One game back",
+    "deck": "Kansas City held the 49ers to nine. Chicago can still bring the NFC playoffs through Soldier Field, but even two wins won’t guarantee the bye.",
+    "results": [
+      [
+        "KC 20 · SF 9",
+        "San Francisco falls to 13–2. The Chiefs are an AFC opponent, so the Niners keep their 9–1 NFC record.",
+        "401873153"
+      ],
+      [
+        "WAS 17 · MIN 10",
+        "The North is down to Chicago and Detroit. Minnesota can still make the playoffs as a wild card.",
+        "401873147"
+      ],
+      [
+        "CAR 16 · PIT 6",
+        "The Panthers move to 9–6. Beat Detroit and Chicago locks up at least the No. 2 seed, with Carolina unable to reach 13 wins and New York capped at 11–5–1.",
+        "401873144"
+      ]
+    ],
+    "watch": [
+      [
+        "Dec 28",
+        "Giants at Lions",
+        "NYG"
+      ],
+      [
+        "Jan 3",
+        "Lions at Bears",
+        "CHI"
+      ],
+      [
+        "Jan 3",
+        "Eagles at 49ers",
+        "PHI"
+      ],
+      [
+        "Week 18",
+        "Bears at Vikings",
+        "CHI"
+      ],
+      [
+        "Week 18",
+        "49ers at Cardinals",
+        "ARI"
+      ]
+    ],
+    "scenarios": [
+      [
+        "San Francisco",
+        "Finish",
+        "Chicago"
+      ],
+      [
+        "Wins both",
+        "15–2",
+        "No. 2"
+      ],
+      [
+        "Loses to PHI only",
+        "14–3",
+        "No. 1"
+      ],
+      [
+        "Loses to ARI only",
+        "14–3",
+        "Tiebreak"
+      ],
+      [
+        "Loses both",
+        "13–4",
+        "No. 1"
+      ]
+    ],
+    "explanation": "Why Philly matters: Chicago and San Francisco didn’t meet. At 14–3 both would be 10–2 in the NFC. A Philadelphia win gives Chicago a 5–1 to 4–2 edge against common opponents. If only Arizona wins, both go 5–1 and strength of victory comes next.",
+    "opponents": "Atlanta, Miami, Minnesota, Philadelphia and Seattle. Chicago plays Minnesota twice. San Francisco plays Seattle twice.",
+    "rules": "https://www.nfl.com/standings/tie-breaking-procedures",
+    "schedules": [
+      "https://www.espn.com/nfl/team/schedule/_/name/chi/season/2026",
+      "https://www.espn.com/nfl/team/schedule/_/name/sf/season/2026"
+    ],
+    "outcomes": [
+      "San Francisco keeps the bye. Chicago hosts a wild-card game.",
+      "Chicago takes the bye on common games, 5–1 to 4–2.",
+      "Common games are even. Compare the combined records of the teams each club beat.",
+      "Chicago earns the bye outright by one game."
+    ]
+  },
+  "headlines": [
+    [
+      "Kyle Monangai • MRI update",
+      "NFL Network’s Ian Rapoport reports a left MCL sprain, with the ACL intact and no meniscus damage. No official Detroit game designation yet. Chicago’s second-leading rusher has 590 yards and seven touchdowns.",
+      "https://abc7chicago.com/post/chicago-bears-kyle-monangai-avoided-major-injury-packers-zaire-franklin-leg-grab-sources-say/20199708/",
+      "ABC7 Chicago • Dec 27"
+    ],
+    [
+      "Swift ties Sayers and Payton",
+      "Two scores against Green Bay put D’Andre Swift at 14 rushing touchdowns. One more in the last two games would give him the Bears’ single-season record outright.",
+      "https://www.chicagobears.com/news/by-the-numbers-bears-christmas-day-victory-over-packers",
+      "Bears • By the numbers"
+    ],
+    [
+      "Two safeties back, two picks",
+      "Cam Lewis and Dillon Thieneman each intercepted Jordan Love on their return from injury. Chicago carries a +1 turnover margin into Detroit week.",
+      "https://www.chicagobears.com/news/bears-safeties-cam-lewis-dillon-thieneman-secure-ints-return-from-injuries-during-christmas-day-victory",
+      "Bears • Defense"
+    ]
+  ]
 }

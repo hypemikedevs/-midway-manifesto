@@ -485,3 +485,105 @@
     height: clamp(580px, 75svh, 750px);
   }
 }
+.wire,
+.cheer,
+.pace,
+.impact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #ffffff30;
+  padding: 13px 0;
+}
+.wire {
+  padding: 14px var(--edge);
+  background: #112944;
+  text-transform: uppercase;
+  font: clamp(14px, 3.6vw, 21px) Anton;
+  justify-content: center;
+}
+.wire b,
+.pace:last-of-type,
+.cheer b,
+.sim strong {
+  color: #ff8147;
+  font-weight: 400;
+}
+.road {
+  padding: clamp(18px, 4vw, 44px);
+  background:
+    linear-gradient(90deg, #030c19fa, #071326c9),
+    url(art/scene2.webp) center/cover;
+  border-top: 4px solid var(--orange);
+}
+.road h2 {
+  margin-bottom: 18px;
+}
+.pace {
+  font: clamp(23px, 4vw, 39px) Anton;
+  text-transform: uppercase;
+}
+.pace b {
+  font: 15px monospace;
+}
+.pace strong,
+.cheer b {
+  margin-left: auto;
+}
+.impact .source {
+  min-width: 115px;
+  margin: 0;
+}
+.impact p,
+.sim fieldset {
+  margin: 0;
+}
+.cheer small {
+  min-width: 74px;
+}
+.sim {
+  padding: 18px;
+  background: #0d2037;
+}
+.sim fieldset {
+  padding: 0 0 16px;
+  border: 0;
+}
+.sim legend {
+  padding-bottom: 8px;
+}
+.sim label {
+  display: inline-block;
+  width: 50%;
+  position: relative;
+  cursor: pointer;
+}
+.sim input {
+  position: absolute;
+  opacity: 0;
+}
+.sim span {
+  display: block;
+  text-align: center;
+  border: 1px solid #6e8197;
+  padding: 13px;
+}
+.sim input:checked + span {
+  background: #ff773e;
+  color: #09121f;
+  font-weight: bold;
+}
+.sim input:focus-visible + span {
+  outline: 3px solid white;
+  outline-offset: -4px;
+}
+.sim output {
+  display: block;
+  line-height: 1.45;
+}
+.sim strong {
+  display: block;
+  font: 30px Anton;
+  text-transform: uppercase;
+  margin: 6px 0;
+}

@@ -32,7 +32,7 @@ export function issue(c, w, reports) {
     [
       "1",
       "The North",
-      bars(reports.north.map(([name, win]) => [name, win])) +
+      bars(w.north.map(([name, win]) => [name, win])) +
         `<p>Wins • ${w.tiebreak}</p>`,
     ],
     [

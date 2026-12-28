@@ -120,7 +120,7 @@ const slides = [
 function tunnel() {
   main.innerHTML = `<section class="hero"><canvas aria-hidden="true"></canvas><div id="copy"></div>
  <div class="pager"><button aria-label="Previous scene">${arrow}</button><span></span><button aria-label="Next scene">${arrow}</button></div></section>
- <section class="explore"><div class="railTitle"><h2>Explore the Midway</h2><i></i><button aria-label="Scroll left">${arrow}</button><button aria-label="Scroll right">${arrow}</button></div>
+ <a class="wire" href="#war"><b>NFC • ${w.raceBoard.results[0][0]}</b> ${w.raceBoard.title} ${arrow}</a><section class="explore"><div class="railTitle"><h2>Explore the Midway</h2><i></i><button aria-label="Scroll left">${arrow}</button><button aria-label="Scroll right">${arrow}</button></div>
  <div class="rail">${routes
    .slice(1)
    .map(
@@ -266,19 +266,20 @@ function selectTab(i) {
       "</p>" +
       panels(c.depth) +
       source(c.urls.depth, "Club depth chart"),
-    "<h2>Week 16 • Final injury report</h2><p>Practice participation and pregame status for December 25. Detroit week designations are pending.</p><p>DNP · Did not practice &nbsp; LP · Limited &nbsp; FP · Full &nbsp; (–) · No designation</p>" +
+    headline(w.headlines[0]) +
+      "<h2>Week 16 • Final injury report</h2><p>Practice participation and pregame status for December 25. Detroit week designations are pending.</p><p>DNP · Did not practice &nbsp; LP · Limited &nbsp; FP · Full &nbsp; (–) · No designation</p>" +
       c.injury
         .map((rows, i) => "<h3>" + reports.teamNames[i] + "</h3>" + table(rows))
         .join("") +
       source(c.urls.injury, "Official injury report"),
-    "<h2>Through Week 16</h2><p>Season totals include the Christmas final. Rankings are calculated from league yardage tables and the final box score, before the remaining Week 16 games.</p>" +
+    "<h2>Through Week 16</h2><p>Season totals include the Christmas final. League ranks reflect yards per game through the Kansas City final.</p>" +
       table(w.metrics) +
       Object.entries(w.sources)
         .map(([k, url]) => source(url, k))
         .join("") +
       source(c.urls.stats, "Team statistics") +
       source(reports.url, "Week 16 additions") +
-      "<p>Season tables cover players listed by the club entering Week 16. Dashes mark unconfirmed totals.</p>" +
+      "<p>Season tables reflect the club’s published player totals.</p>" +
       panels(c.stats),
   ][i];
   if (!i)
@@ -297,11 +298,66 @@ function selectTab(i) {
       }
     };
 }
+function headline([title, body, url, label]) {
+  return `<h2>${esc(title)}</h2><p>${esc(body)}</p>${source(url, label)}`;
+}
+function board() {
+  const b = w.raceBoard;
+  return `<section class="road">
+ <small>Road to the NFC bye</small><h2>${esc(b.title)}</h2>
+ ${w.seeds
+   .slice(0, 2)
+   .map(
+     ([team, record], i) =>
+       `<div class="pace"><b>0${i + 1}</b><span>${esc(team)}</span><strong>${record}</strong></div>`,
+   )
+   .join("")}
+ <p>${esc(b.deck)}</p></section>
+ <h3>What changed</h3>
+ ${b.results.map(([score, impact, id]) => `<div class="impact">${source("https://www.espn.com/nfl/game/_/gameId/" + id, score)}<p>${esc(impact)}</p></div>`).join("")}
+ <h3>Who to pull for</h3>
+ ${b.watch.map(([date, match, team]) => `<div class="cheer"><small>${esc(date)}</small><span>${esc(match)}</span><b>${esc(team)}</b></div>`).join("")}
+ <h3>Play out the finish</h3>
+ <p>Give Chicago two wins and a 14–3 finish. Pick the winners of San Francisco’s last two games. No ties.</p>
+ <section class="sim">${b.watch
+   .filter((row) => row[1].includes("49ers"))
+   .map(
+     ([date, match], i) =>
+       `<fieldset><legend>${date} • ${match}</legend>${match
+         .split(" at ")
+         .map(
+           (t) =>
+             `<label><input type="radio" name="pick${i}" value="${t}" ${t === "49ers" ? "checked" : ""}><span>${t}</span></label>`,
+         )
+         .join("")}</fieldset>`,
+   )
+   .join("")}<output aria-live="polite" id="verdict"></output></section>
+ <details><summary>All four finishes</summary>${table(b.scenarios)}</details>
+ <p>${esc(b.explanation)}</p><p>Common opponents • ${esc(b.opponents)}</p>
+ ${source(b.rules, "NFL tiebreakers")}${b.schedules.map((s, i) => source(s, i ? "49ers schedule" : "Bears schedule")).join("")}
+ <hr class="divider">`;
+}
+function bindBoard() {
+  const sim = $(".sim");
+  function update() {
+    const index = Array.from(sim.querySelectorAll("input:checked")).reduce(
+      (n, p, i) => n + (p.value === "49ers" ? 0 : 2 ** i),
+      0,
+    );
+    const [finish, record, result] = w.raceBoard.scenarios[index + 1];
+    $("#verdict").innerHTML =
+      `<small>SF ${record} • ${finish}</small><strong>Chicago • ${result}</strong>${esc(w.raceBoard.outcomes[index])}`;
+  }
+  sim.onchange = update;
+  update();
+}
+
 function war() {
   const seed = (n) => n + " • " + w.seeds[n - 1][0];
   return (
+    board() +
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
-    table([["Club", "W", "L"], ...reports.north]) +
+    table([["Club", "W", "L"], ...w.north]) +
     "<h3>Chicago through 15 games</h3>" +
     table(reports.splits) +
     source(reports.standings, "NFL standings") +
@@ -330,6 +386,8 @@ const pages = [
   () =>
     `${lake()}<h2>The skyline walk</h2><p>Start with the skyline at Adler Planetarium. Follow the water west past the Shedd Aquarium, then turn south for the stadium colonnades. On a winter Sunday the last stretch smells like charcoal and grilled onions.</p><h3>Tailgate roll call</h3>${["Navy & orange layers", "Hand warmers", "Italian beef & giardiniera", "Mobile tickets", "Portable charger"].map((s, i) => `<label class="row"><input type="checkbox" data-item="${i}"> ${s}</label>`).join("")}`,
   () =>
+    `<a class="wire" href="#war">${w.raceBoard.title} • War Room ${arrow}</a>` +
+    w.headlines.map(headline).join("") +
     "<small>Christmas at Soldier Field</small><h2>Back to the playoffs</h2><p>" +
     reports.history +
     "</p><p>" +
@@ -409,8 +467,9 @@ function render() {
     );
   if (!i) tunnel();
   else
-    main.innerHTML = `<article><div class="banner" style="--image:url(${images[i]})"><div class="label">${categories[i]}</div><h1>${names[i]}</h1></div><div class="content">${[1, 2, 3, 5].includes(i) ? '<p class="date">Snapshot • ' + ([1, 3].includes(i) ? w.date : c.date) + "</p>" : ""}${pages[i]()}</div></article>`;
+    main.innerHTML = `<article><div class="banner" style="--image:url(${images[i]})"><div class="label">${categories[i]}</div><h1>${names[i]}</h1></div><div class="content">${[1, 2, 3, 5].includes(i) ? '<p class="date">Snapshot • ' + w.stamp + "</p>" : ""}${pages[i]()}</div></article>`;
   if (i === 1 || i === 8) $(".banner").insertAdjacentHTML("afterbegin", film());
+  if (i === 3) bindBoard();
   if (i === 4) startLake(tone);
   if (i === 8) {
     $("article").classList.add("publication");

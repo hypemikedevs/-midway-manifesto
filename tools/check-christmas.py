@@ -7,14 +7,14 @@ def read(name):
     return json.loads(Path('data', name+'.json').read_text())
 
 c, w, game = map(read, ['club','week','edition-2026-12-25'])
-assert c['date']==game['date']==w['date']=='2026-12-25'
+assert c['date']==w['date']>=game['date']=='2026-12-25'
 results=[re.search(r'FINAL ([WL]) (\d+) - (\d+)',g) for g in c['games']]
 games=[r for r in results if r]
 assert len(games)==15 and sum(r[1]=='W' for r in games)==12
 assert (sum(int(r[2]) for r in games),sum(int(r[3]) for r in games))==(406,317)
 assert results[15].groups()==('W','21','19')
 assert len(w['seeds'])==16 and w['seeds'][1]==['Chicago','12–3']
-for name,wins,losses in game['north']:
+for name,wins,losses in w['north']:
     assert [name,f'{wins}–{losses}'] in w['seeds']
 assert w['opponent'] in c['games'][w['week']-1]
 for row in game['quarters'][1:]:

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "urls": {
     "roster": "https://www.chicagobears.com/team/players-roster/",
     "stats": "https://www.chicagobears.com/team/stats",
@@ -803,7 +803,7 @@
         "LS",
         "6-5",
         "249",
-        "24",
+        "25",
         "R",
         "Georgia"
       ],
@@ -1166,7 +1166,7 @@
         "385",
         "252",
         "3039",
-        "65.5",
+        "65.4",
         "7.9",
         "19",
         "4.9",
@@ -1313,7 +1313,7 @@
         "Luther Burden III",
         "70",
         "908",
-        "13.0",
+        "13",
         "58",
         "6"
       ],
@@ -1366,6 +1366,14 @@
         "1"
       ],
       [
+        "Kyle Monangai",
+        "11",
+        "102",
+        "9.3",
+        "19",
+        "0"
+      ],
+      [
         "Cole Kmet",
         "10",
         "87",
@@ -1379,14 +1387,6 @@
         "86",
         "9.6",
         "13",
-        "0"
-      ],
-      [
-        "Kyle Monangai",
-        "11",
-        "102",
-        "9.3",
-        "19",
         "0"
       ],
       [
@@ -1494,13 +1494,13 @@
         "1"
       ],
       [
-        "Austin Booker",
-        "43",
-        "31",
-        "12",
-        "6",
+        "D'Marco Jackson",
+        "44",
+        "17",
+        "27",
         "0",
-        "2"
+        "0",
+        "0"
       ],
       [
         "Malik Muhammad",
@@ -1512,19 +1512,19 @@
         "0"
       ],
       [
+        "Austin Booker",
+        "43",
+        "31",
+        "12",
+        "6",
+        "0",
+        "2"
+      ],
+      [
         "Tyrique Stevenson",
         "39",
         "27",
         "12",
-        "0",
-        "0",
-        "0"
-      ],
-      [
-        "D'Marco Jackson",
-        "44",
-        "17",
-        "27",
         "0",
         "0",
         "0"
@@ -1537,6 +1537,15 @@
         "1.5",
         "0",
         "0"
+      ],
+      [
+        "Jeffery Simmons",
+        "35",
+        "18",
+        "17",
+        "7",
+        "0",
+        "1"
       ],
       [
         "Noah Sewell",
@@ -1563,15 +1572,6 @@
         "14",
         "6",
         "1",
-        "1"
-      ],
-      [
-        "Jeffery Simmons",
-        "35",
-        "18",
-        "17",
-        "7",
-        "0",
         "1"
       ],
       [
@@ -1625,7 +1625,7 @@
         "Player",
         "INT",
         "YDS",
-        "YDS/INT",
+        "YDS/REC",
         "LNG",
         "TDS"
       ],
@@ -1633,7 +1633,7 @@
         "Dillon Thieneman",
         "5",
         "35",
-        "7.0",
+        "7",
         "18",
         "0"
       ],
@@ -1644,6 +1644,14 @@
         "22.3",
         "67",
         "1"
+      ],
+      [
+        "Cam Lewis",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
       ],
       [
         "T.J. Edwards",
@@ -1658,14 +1666,6 @@
         "1",
         "0",
         "0",
-        "0",
-        "0"
-      ],
-      [
-        "Cam Lewis",
-        "2",
-        "0",
-        "0.0",
         "0",
         "0"
       ],
@@ -1737,7 +1737,7 @@
         "17",
         "128",
         "23",
-        "—"
+        "42.3"
       ]
     ],
     "Punt-returns": [
@@ -2072,28 +2072,24 @@
   ],
   "news": [
     [
+      "Chicago Bears up-to-date playoff scenarios Dec 26, 2026 The Bears, who clinched a playoff berth with a win over the Packers Christmas Day, can capture their sec",
+      "https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division"
+    ],
+    [
+      "By the Numbers: Bears' Christmas Day victory over Packers Dec 25, 2026 Here are some notable numbers and stats from the Bears’ 21-19 win over the Packers Christ",
+      "https://www.chicagobears.com/news/by-the-numbers-bears-christmas-day-victory-over-packers"
+    ],
+    [
+      "Bears safeties Cam Lewis, Dillon Thieneman secure INTs in return from injuries during Christmas Day victory Dec 25, 2026 Ahead of their Christmas Day matchup ag",
+      "https://www.chicagobears.com/news/bears-safeties-cam-lewis-dillon-thieneman-secure-ints-return-from-injuries-during-christmas-day-victory"
+    ],
+    [
       "Bears clinch second straight playoff berth Dec 25, 2026 With a 21-19 win over the Packers Christmas Day at Soldier Field, the Bears clinched a berth in the NFC ",
       "https://www.chicagobears.com/news/bears-clinch-second-straight-playoff-berth-2026"
     ],
     [
-      "Chicago Bears up-to-date playoff scenarios Dec 25, 2026 With a win over the Packers Christmas Day at Soldier Field, the Bears clinched a berth in the NFC playof",
-      "https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division"
-    ],
-    [
-      "Injury Update: Colston Loveland among four key Bears players expected to return against Packers Dec 24, 2026 It appears that reinforcements are arriving for the",
-      "https://www.chicagobears.com/news/injury-update-colston-loveland-among-three-key-bears-players-expected-to-return-against-packers"
-    ],
-    [
-      "Bears getting healthier ahead of showdown with Packers Dec 23, 2026 There was good news on the injury front Wednesday at Halas Hall as five players who were lim",
-      "https://www.chicagobears.com/news/bears-getting-healthier-ahead-of-showdown-with-packers-christmas-2026"
-    ],
-    [
-      "Bears embracing fierce rivalry with Packers Dec 23, 2026 Every regular season game is important, but it's no coincidence that the intensity level seems to ratch",
-      "https://www.chicagobears.com/news/bears-embracing-fierce-rivalry-with-packers"
-    ],
-    [
-      "Bears TE Colston Loveland back on practice field Dec 22, 2026 For the first time since exiting the Bears' Thanksgiving Day win over the Lions with a knee injury",
-      "https://www.chicagobears.com/news/bears-te-colston-loveland-back-on-practice-field"
+      "Game Recap: Bears take down Packers in Christmas Day showdown Dec 25, 2026 The Bears didn't need to stage a wild fourth-quarter rally like the ones last season ",
+      "https://www.chicagobears.com/news/game-recap-bears-take-down-packers-in-christmas-day-showdown"
     ]
   ]
 }
