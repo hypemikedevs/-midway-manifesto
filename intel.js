@@ -139,7 +139,7 @@ export function initIntel(config, items) {
   bell.classList.toggle("unread", unread);
   bell.setAttribute(
     "aria-label",
-    unread ? "Bears inbox, new updates" : "Bears inbox",
+    unread ? "Loop Alerts, new updates" : "Loop Alerts",
   );
   const escape = (value) =>
     String(value)
@@ -233,7 +233,7 @@ export function initIntel(config, items) {
     dialog.scrollTop = 0;
     save("seen", latest.id);
     bell.classList.remove("unread");
-    bell.setAttribute("aria-label", "Bears inbox");
+    bell.setAttribute("aria-label", "Loop Alerts");
     $("#whatsNew").hidden = true;
     event("inbox_open");
   };

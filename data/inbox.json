@@ -1,6 +1,42 @@
 [
- {"id":"35-intel","date":"2026-12-27","topic":"updates","title":"What’s new in 3.5","body":"Tap the bell for Bears updates. Find every completed game in the War Room, with box scores from ESPN.","route":"war"},
- {"id":"16-kc","date":"2026-12-27","topic":"playoffs","title":"One game separates Chicago and San Francisco","body":"Kansas City beat the 49ers 20–9. Play out the race for the NFC bye.","route":"war"},
- {"id":"16-knee","date":"2026-12-27","topic":"injuries","title":"Monangai MRI update","body":"A reported MCL sprain leaves his Detroit status unsettled. See the reporting in the Daily Huddle.","route":"huddle"},
- {"id":"34-games","date":"2026-12-27","topic":"games","title":"Green Bay meets the grater","body":"Play Grate Expectations, The Big Chug and Hail Mary in the Arcade.","route":"arcade"}
+  {
+    "id": "loop-launch",
+    "date": "2026-12-27",
+    "topic": "updates",
+    "title": "Welcome to The Bear Down Loop!",
+    "body": "From the Chicago Loop to the NFC race, every game comes back to the Bears. Catch the latest finals in Around the Loop. Your saved scores and preferences stay with you.",
+    "route": "war"
+  },
+  {
+    "id": "35-intel",
+    "date": "2026-12-27",
+    "topic": "updates",
+    "title": "What’s new in 3.5",
+    "body": "Tap the bell for Bears updates. Find every completed game in the War Room, with box scores from ESPN.",
+    "route": "war"
+  },
+  {
+    "id": "16-kc",
+    "date": "2026-12-27",
+    "topic": "playoffs",
+    "title": "One game separates Chicago and San Francisco",
+    "body": "Kansas City beat the 49ers 20–9. Play out the race for the NFC bye.",
+    "route": "war"
+  },
+  {
+    "id": "16-knee",
+    "date": "2026-12-27",
+    "topic": "injuries",
+    "title": "Monangai MRI update",
+    "body": "A reported MCL sprain leaves his Detroit status unsettled. See the reporting in the Daily Huddle.",
+    "route": "huddle"
+  },
+  {
+    "id": "34-games",
+    "date": "2026-12-27",
+    "topic": "games",
+    "title": "Green Bay meets the grater",
+    "body": "Play Grate Expectations, The Big Chug and Hail Mary in the Arcade.",
+    "route": "arcade"
+  }
 ]

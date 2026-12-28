@@ -918,3 +918,38 @@
 .portraits figcaption {
   margin-bottom: 0;
 }
+.brand span {
+  margin-left: 0.17em;
+}
+.brand svg {
+  transform: skew(-10deg);
+}
+.hero:has(.finalScore) h1 {
+  font-size: clamp(42px, 6.7vw, 126px);
+  line-height: 1.08;
+}
+.hero:has(.finalScore) h1 em {
+  font-size: 1.55em;
+}
+@media (max-width: 720px) {
+  .hero:has(.finalScore) h1 {
+    font-size: min(12.8vw, 76px);
+  }
+  .hero:has(.finalScore):before {
+    background-position:
+      center,
+      78% top;
+  }
+  .hero:has(.finalScore) .pager {
+    left: var(--edge);
+    right: auto;
+  }
+}
+@media (min-width: 721px) {
+  .hero:has(.finalScore):before {
+    background-position:
+      center,
+      center,
+      center top;
+  }
+}

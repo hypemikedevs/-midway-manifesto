@@ -21,7 +21,7 @@ export function issue(c, w, reports) {
   const pages = [
     [
       "clinch",
-      "Midway<br>Manifesto",
+      "Inside<br>the Loop",
       `<p>${reports.issue} • CHI ${reports.quarters[1][5]} – GB ${reports.quarters[2][5]}</p><strong>${w.seeds.find((r) => r[0] === "Chicago")[1]}</strong><p>${w.clinched}</p>`,
     ],
     [
@@ -76,7 +76,7 @@ export function issue(c, w, reports) {
       `<p>If the season ended today</p><small>Bye • ${w.seeds[0][0]}</small>${[2, 3, 4].map((n) => `<p class="pair">${9 - n} ${w.seeds[8 - n][0]} <b>at</b> ${n} ${w.seeds[n - 1][0]}</p>`).join("")}<p>${w.guide.split(".")[0]}.</p>`,
     ],
   ];
-  return `<div class="book"><div class="turn"><button>← Back</button><output>Cover</output><button>Next →</button></div><div id="leaves">${pages.map(([image, title, body], i) => `<section class="leaf plate-${image}"><small>MM / 0${i + 1} • ${w.date}</small><h2>${title}</h2>${body}</section>`).join("")}</div>
+  return `<div class="book"><div class="turn"><button>← Back</button><output>Cover</output><button>Next →</button></div><div id="leaves">${pages.map(([image, title, body], i) => `<section class="leaf plate-${image}"><small>LOOP / 0${i + 1} • ${w.date}</small><h2>${title}</h2>${body}</section>`).join("")}</div>
  <p><a href="#hall">Team statistics</a> &nbsp; <a href="#war">Playoff sources</a></p>
  <details><summary>Original publication</summary>${Array.from({ length: 7 }, (_, i) => `<img loading="lazy" src="${i ? "page" + i : "cover"}.jpg" alt="Original issue • ${i ? "Page " + i : "Cover"}">`).join("")}</details></div>`;
 }

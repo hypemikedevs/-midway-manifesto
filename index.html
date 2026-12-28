@@ -6,13 +6,17 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <title>The Midway Manifesto</title>
-    <meta name="apple-mobile-web-app-title" content="Midway Manifesto">
+    <title>The Bear Down Loop</title>
+    <meta name="description" content="Stay in the Loop! Bear Down! Chicago Bears updates, playoff scenarios, player stats and rivalry games for fans.">
+    <meta property="og:title" content="The Bear Down Loop">
+    <meta property="og:description" content="Stay in the Loop! Bear Down! An unofficial home for Chicago Bears fans.">
+    <meta property="og:image" content="https://hypemikedevs.github.io/-midway-manifesto/icon512.png?v=loop">
+    <meta name="apple-mobile-web-app-title" content="The Bear Down Loop">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#060e1b" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="icon" href="icon192.png" />
+    <link rel="manifest" href="./manifest.webmanifest?v=loop" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=loop" />
+    <link rel="icon" href="icon192.png?v=loop" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="./edition.css">
     <link rel="stylesheet" href="./arcade.css">
@@ -27,22 +31,12 @@
 </head>
   <body>
     <header>
-      <a href="#tunnel" class="brand"
-        ><svg
-          width="46"
-          height="44"
-          viewBox="0 0 48 44"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path id="slash" d="M0 43 10 15 23 2 8 38Z" />
-          <use href="#slash" x="12" />
-          <use href="#slash" x="24" /></svg
-        >Midway<span>Manifesto</span></a
-      >
+      <a href="#tunnel" class="brand">
+      <svg width="46" height="34" viewBox="0 0 64 34" fill="none" aria-hidden="true"><path d="M32 17C20 -2 4 1 4 17S20 36 32 17 60 -2 60 17 44 36 32 17Z" stroke="currentColor" stroke-width="7"/></svg>
+      The Bear Down <span>Loop</span></a>
       <nav aria-label="Destinations"></nav>
       <div class="controls">
-        <button id="bell" aria-label="Bears inbox" aria-haspopup="dialog"><svg width="22" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11a7 7 0 0114 0v4l2 3H3l2-3zM10 21h4M12 2v2"/></svg></button>
+        <button id="bell" aria-label="Loop Alerts" aria-haspopup="dialog"><svg width="22" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11a7 7 0 0114 0v4l2 3H3l2-3zM10 21h4M12 2v2"/></svg></button>
 <button id="sound" aria-label="Music off. Play Bear Down" aria-pressed="false">
           <svg
             width="24"
@@ -65,7 +59,7 @@
     <button hidden id="whatsNew"></button>
 <dialog id="inbox" aria-labelledby="inboxTitle">
 <button id="closeInbox" autofocus>Close ×</button>
-<div class="cover"><small>Midway Manifesto</small><h2 id="inboxTitle">Bears inbox</h2></div>
+<div class="cover"><small>The Bear Down Loop</small><h2 id="inboxTitle">Loop Alerts</h2></div>
 <details><summary>Alerts &amp; Home Screen</summary>
 <p id="installHelp"></p>
 <div id="topics"></div>
@@ -79,7 +73,7 @@
 <div id="stories"></div></dialog>
 <main tabindex="-1"></main>
     <footer>
-      One City. One Team. One Obsession.
+      Stay in the Loop! Bear Down!
       <small>Unofficial Chicago Bears fan publication</small>
     </footer>
     <script type="module" src="app.js"></script>

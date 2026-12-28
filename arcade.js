@@ -39,7 +39,7 @@ export function arcade() {
 export function launch(tone) {
   const game = selected();
   if (!game) return;
-  document.title = game.title + " | Midway Arcade";
+  document.title = game.title + " | The Bear Down Loop";
   document.querySelector(".banner h1").textContent = game.title;
   game.start(tone);
 }

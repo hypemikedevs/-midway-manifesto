@@ -26,15 +26,15 @@ const names = [
   "The Lakefront",
   "Daily Huddle",
   "The Vault",
-  "The Arcade",
-  "The Manifesto",
+  "Loop Arcade",
+  "Inside the Loop",
 ];
 const images = [
-  "art/clinch.webp",
+  "art/loop.webp",
   ...["0", "1", "2", "3", "scene0", "scene1", "scene2"].map(
     (i) => "art/" + i + ".webp",
   ),
-  "cover.jpg",
+  "art/loop.webp",
 ];
 const categories = [
   "Home",
@@ -113,8 +113,8 @@ const arrow =
 const pad = (n) => String(n).padStart(2, "0");
 const slides = [
   [
-    "Playoff",
-    "Bound",
+    "The Bear Down",
+    "Loop",
     w.seeds.find(([name]) => name === "Chicago")[1] + " • " + w.status,
     1,
     "Relive the win",
@@ -131,7 +131,7 @@ const slides = [
 function tunnel() {
   main.innerHTML = `<section class="hero"><canvas aria-hidden="true"></canvas><div id="copy"></div>
  <div class="pager"><button aria-label="Previous scene">${arrow}</button><span></span><button aria-label="Next scene">${arrow}</button></div></section>
- <a class="wire" href="#war"><b>NFC • ${w.raceBoard.results[0][0]}</b> ${w.raceBoard.title} ${arrow}</a><section class="explore"><div class="railTitle"><h2>Explore the Midway</h2><i></i><button aria-label="Scroll left">${arrow}</button><button aria-label="Scroll right">${arrow}</button></div>
+ <a class="wire" href="#war"><b>NFC • ${w.raceBoard.results[0][0]}</b> ${w.raceBoard.title} ${arrow}</a><section class="explore"><div class="railTitle"><h2>Explore the Loop</h2><i></i><button aria-label="Scroll left">${arrow}</button><button aria-label="Scroll right">${arrow}</button></div>
  <div class="rail">${routes
    .slice(1)
    .map(
@@ -150,7 +150,7 @@ function tunnel() {
     $(".hero video")?.remove();
     if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
-      `<div class="label">${index === 0 ? reports.heading + " • Final" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${d === 7 ? "arcade/hail" : routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+      `<div class="label">${index === 0 ? "Stay in the Loop! Bear Down!" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>FINAL • CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${d === 7 ? "arcade/hail" : routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
     $(".pager span").innerHTML =
       pad(index + 1) +
       ' <i style="--progress:' +
@@ -392,7 +392,7 @@ function war() {
   const seed = (n) => n + " • " + w.seeds[n - 1][0];
   return (
     board() +
-    `<details id="finals"><summary>NFL finals • Week ${finals.week} • ${finals.finals.length} games</summary>${finals.finals.map((f) => '<div class="row">' + source("https://www.espn.com/nfl/game/_/gameId/" + f.id, f.score) + "</div>").join("")}</details>` +
+    `<details id="finals"><summary>Around the Loop • NFL Week ${finals.week} • ${finals.finals.length} games</summary>${finals.finals.map((f) => '<div class="row">' + source("https://www.espn.com/nfl/game/_/gameId/" + f.id, f.score) + "</div>").join("")}</details>` +
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
     w.north
       .map(
@@ -496,7 +496,7 @@ function render() {
   const i = Math.max(0, routes.indexOf(location.hash.slice(1).split("/")[0]));
   document.onkeydown = null;
   menu(false);
-  document.title = names[i] + " | Midway Manifesto";
+  document.title = names[i] + " | The Bear Down Loop";
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
