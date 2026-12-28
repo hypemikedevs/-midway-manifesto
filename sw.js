@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.3.2-profiles";
+const version = prefix + "3.3.3-portraits";
 const assets = [
   "./",
   "index.html",
@@ -71,7 +71,7 @@ self.addEventListener("activate", (e) =>
 self.addEventListener("fetch", (e) => {
   if (
     e.request.destination === "image" &&
-    e.request.url.startsWith("https://static.clubs.nfl.com/image/upload/")
+    e.request.url.startsWith("https://static.clubs.nfl.com/image/")
   ) {
     e.respondWith(
       (async () => {

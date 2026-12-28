@@ -19,6 +19,7 @@ with sync_playwright() as pw:
     names=t.locator('.portraits img').evaluate_all('imgs=>imgs.map(i=>i.alt)')
     assert set(names)==set(profiles),set(profiles)-set(names)
     print(len(names),'profile photos loaded')
+    t.locator('.portraits').screenshot(path='/tmp/cinema.png')
     ctx.set_offline(True)
     t.goto(sys.argv[1]+'#huddle')
     t.wait_for_function("document.querySelector('.feature img')?.naturalWidth>0")

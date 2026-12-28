@@ -261,7 +261,7 @@ function portraits() {
         if (!player) return "";
         const [cat, row, col] = leaders[i] || [];
         const stat = cat && c.stats[cat][row + 1];
-        return `<figure>${headshot(name)}<figcaption>${esc(name)}<br><b>#${player[1]} • ${player[2]}</b> ${stat && stat[0] === name ? stat[col] + " YDS" : esc(player[7])}</figcaption></figure>`;
+        return `<figure data-jersey="${esc(player[1])}">${headshot(name)}<figcaption>${esc(name)}<br><b>#${player[1]} • ${player[2]}</b> ${stat && stat[0] === name ? stat[col] + " YDS" : esc(player[7])}</figcaption></figure>`;
       })
       .join("") +
     '</div><p class="date">Photos • Chicago Bears active roster</p>'
