@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.6.1-loop";
+const version = prefix + "3.6.2-lakefront";
 const assets = [
   "./",
   "index.html",
