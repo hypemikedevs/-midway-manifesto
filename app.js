@@ -64,10 +64,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const read = async (path) => (await fetch("./data/" + path + ".json")).json();
-let c, w, reports, faces;
+let c, w, reports, faces, profiles;
 try {
-  [c, w, reports, faces] = await Promise.all(
-    ["club", "week", "edition-2026-12-25", "portraits"].map(read),
+  [c, w, reports, faces, profiles] = await Promise.all(
+    ["club", "week", "edition-2026-12-25", "portraits", "profiles"].map(read),
   );
 } catch (e) {
   main.innerHTML = "<p>Edition unavailable. Reconnect and reload.</p>";
@@ -202,7 +202,7 @@ function recap() {
  ${table(reports.quarters)}
  <h3>One stop. Two knees.</h3><p>${reports.story}</p>
  ${source(reports.pbp, "Final drive")}${source(reports.clinch, "Playoff berth confirmed")}</div>${poster()}</section>
- <h3>Game balls</h3><section class="stars">${reports.stars.map(([name, num, line]) => `<div><img src="art/${faces.indexOf(name) < 3 ? "player" + faces.indexOf(name) : "face" + (faces.indexOf(name) - 3)}.webp" alt=""><div><b>${name}</b><strong>${num}</strong>${line}</div></div>`).join("")}</section>
+ <h3>Game balls</h3><section class="stars">${reports.stars.map(([name, num, line]) => `<div>${headshot(name)}<div><b>${name}</b><strong>${num}</strong>${line}</div></div>`).join("")}</section>
  <h3>How the lead changed</h3><small>Score • Chicago first</small>
  ${reports.plays.map(([time, play, score]) => `<div class="scoring"><time>${time}</time><span>${esc(play)}</span><b>${score}</b></div>`).join("")}
  <h3>Inside the win</h3>
@@ -229,6 +229,19 @@ function field() {
  <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`
   );
 }
+function headshot(name) {
+  const profile = profiles[name];
+  if (!profile) return crest("CHI");
+  return `<a class="headshot" href="${esc(profile.profile)}" target="_blank" rel="noopener" aria-label="${esc(name)} on ChicagoBears.com"><img loading="lazy" src="${esc(profile.photo)}" alt="${esc(name)}"></a>`;
+}
+main.addEventListener(
+  "error",
+  (event) => {
+    const img = event.target;
+    if (img.matches?.(".headshot img")) img.outerHTML = crest("CHI");
+  },
+  true,
+);
 function portraits() {
   const rows = c.roster.Active.slice(1);
   const leaders = [
@@ -248,10 +261,10 @@ function portraits() {
         if (!player) return "";
         const [cat, row, col] = leaders[i] || [];
         const stat = cat && c.stats[cat][row + 1];
-        return `<figure><img loading="lazy" src="art/${i < 3 ? "player" + i : "face" + (i - 3)}.webp" alt=""><figcaption>${esc(name)}<br><b>#${player[1]} • ${player[2]}</b> ${stat && stat[0] === name ? stat[col] + " YDS" : esc(player[7])}</figcaption></figure>`;
+        return `<figure>${headshot(name)}<figcaption>${esc(name)}<br><b>#${player[1]} • ${player[2]}</b> ${stat && stat[0] === name ? stat[col] + " YDS" : esc(player[7])}</figcaption></figure>`;
       })
       .join("") +
-    '</div><p class="date">Illustrated portraits • Active roster</p>'
+    '</div><p class="date">Photos • Chicago Bears active roster</p>'
   );
 }
 function hall() {
@@ -305,10 +318,9 @@ function selectTab(i) {
 function headline([title, body, url, label, players = []]) {
   const art = players
     .map((name) => {
-      const i = faces.indexOf(name);
-      if (i < 0) return "";
+      if (!profiles[name]) return "";
       const row = c.stats.Rushing.find((r) => r[0] === name);
-      return `<div class="feature"><img src="art/${i < 3 ? "player" + i : "face" + (i - 3)}.webp" alt=""><div><small>${row ? "Rushing • Season" : "Chicago • Safety"}</small><strong>${esc(name)}</strong>${row ? `<b>${row[2]} YDS　 ${row[5]} TD</b>` : ""}</div></div>`;
+      return `<div class="feature">${headshot(name)}<div><small>${row ? "Rushing • Season" : "Chicago • Safety"}</small><strong>${esc(name)}</strong>${row ? `<b>${row[2]} YDS　 ${row[5]} TD</b>` : ""}</div></div>`;
     })
     .join("");
 

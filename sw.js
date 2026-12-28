@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.3.1-hunt";
+const version = prefix + "3.3.2-profiles";
 const assets = [
   "./",
   "index.html",
@@ -28,13 +28,10 @@ const assets = [
   "art/grated.webp",
   "vendor/flip.js",
   "data/portraits.json",
+  "data/profiles.json",
   "art/stadium.mp4",
-  ...Array.from({ length: 52 }, (_, i) => "art/face" + i + ".webp"),
   ...Array.from({ length: 6 }, (_, i) => "art/story" + i + ".webp"),
   ...Array.from({ length: 3 }, (_, i) => "art/music" + i + ".mp3"),
-  "art/player0.webp",
-  "art/player1.webp",
-  "art/player2.webp",
   ...["arrival", 0, 1, 2, 3, "scene0", "scene1", "scene2"].map(
     (f) => "art/" + f + ".webp",
   ),
@@ -72,6 +69,23 @@ self.addEventListener("activate", (e) =>
   ),
 );
 self.addEventListener("fetch", (e) => {
+  if (
+    e.request.destination === "image" &&
+    e.request.url.startsWith("https://static.clubs.nfl.com/image/upload/")
+  ) {
+    e.respondWith(
+      (async () => {
+        const cache = await caches.open(version);
+        const hit = await cache.match(e.request);
+        if (hit) return hit;
+        const photo = await fetch(e.request);
+        if (photo.ok || photo.type === "opaque")
+          await cache.put(e.request, photo.clone()).catch(() => {});
+        return photo;
+      })(),
+    );
+    return;
+  }
   if (
     e.request.method === "GET" &&
     e.request.url.startsWith(self.registration.scope)
