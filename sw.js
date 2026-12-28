@@ -1,13 +1,11 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.6.2-lakefront";
+const version = prefix + "3.6.3-classic";
 const assets = [
   "./",
   "index.html",
   "art/loop.webp",
-  "art/stadium-loop.webp",
-  "art/downtown-loop.webp",
   "style.css",
   "app.js",
   "intel.js",
