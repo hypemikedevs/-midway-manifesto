@@ -1,0 +1,23 @@
+name: Bears alerts
+on:
+  push:
+    branches: [main]
+    paths: ['data/inbox.json']
+  schedule:
+    - cron: '5,35 0,1,12-23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: bears-alerts
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/notify.py --send ${{ github.event_name == 'schedule' && '--kickoff' || '' }}
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
