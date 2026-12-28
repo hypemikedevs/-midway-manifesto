@@ -22,7 +22,7 @@ export function crest(code) {
   return `<svg class="crest" viewBox="0 0 64 62" role="img" aria-label="${code}"><path d="M3 6L32 1 61 6 57 40 32 60 7 40Z" stroke="${rim}" stroke-width="3" fill="${base}"/><path stroke="${rim}" stroke-width="4" d="M16 12H48M23 45H41"/><text x="32" y="37" font-family="Anton,sans-serif" font-size="21" fill="white" text-anchor="middle">${code}</text></svg>`;
 }
 export function comparison(rows) {
-  return `<section class="duel"><div>${crest("CHI")}${rows[0][1]}<i></i>${rows[0][2]}${crest(rows[0][2].split(" (")[0])}</div>${rows
+  return `<section class="matchStats"><div>${crest("CHI")}${rows[0][1]}<i></i>${rows[0][2]}${crest(rows[0][2].split(" (")[0])}</div>${rows
     .slice(1)
     .map(([label, left, right]) => {
       const val = (s) => parseFloat(s.split("·").pop());

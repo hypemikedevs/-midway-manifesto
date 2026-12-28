@@ -624,7 +624,7 @@
   padding: 8px 0;
 }
 .chase,
-.duel {
+.matchStats {
   padding: 20px;
   background: #0c1b30;
   margin: 18px 0;
@@ -657,7 +657,7 @@
 }
 .axis,
 .scoreline,
-.duel > div,
+.matchStats > div,
 .division {
   display: flex;
   align-items: center;
@@ -675,11 +675,11 @@
 .scoreline strong:last-of-type {
   color: #ffda97;
 }
-.duel > div:first-child {
+.matchStats > div:first-child {
   font: clamp(15px, 3vw, 22px) Anton;
   gap: 6px;
 }
-.duel > div:first-child i {
+.matchStats > div:first-child i {
   flex: 1;
 }
 .measure {
@@ -710,7 +710,7 @@
   background: #ff712c;
   height: 100%;
 }
-.duel .tracks i:first-child {
+.matchStats .tracks i:first-child {
   transform: scaleX(-1);
 }
 .tracks i + i:before {
@@ -799,7 +799,7 @@
   }
 }
 @media (max-width: 520px) {
-  .duel {
+  .matchStats {
     padding: 12px;
   }
   .pace {

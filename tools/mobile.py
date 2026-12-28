@@ -19,6 +19,7 @@ with sync_playwright() as p:
     assert page.get_by_text('Rome Odunze',exact=True).last.is_visible()
     page.tap('#menu')
     page.tap('#drawer a[href="#arcade"]')
+    page.tap('a[href="#arcade/hail"]')
     page.tap('#game button')
     assert page.locator('#game button').text_content()=='Throw'
     print('WebKit iPhone controls passed')

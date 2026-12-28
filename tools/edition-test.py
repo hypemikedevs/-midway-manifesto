@@ -22,6 +22,7 @@ with sync_playwright() as p:
  page.goto(url+'#lake')
  page.tap('[data-lot="2"]')
  assert 'Adler' in page.locator('#lot').text_content()
+ page.goto(url+'#arcade/chug')
  for i in range(24):page.tap('#tap')
  assert 'Chicago wins' in page.locator('#result').inner_text()
  print('Map & duel passed')

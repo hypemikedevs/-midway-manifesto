@@ -35,6 +35,8 @@ def check(page, ctx, server, base, offline):
     else:
         # Background and resume via another tab when running headless.
         page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_selector('a[href="#arcade/chug"]')
+    page.goto(base+"#arcade/chug")
     page.wait_for_selector(".faceoff video")
     print("Automatic upgrade passed", "reconnect" if offline else "resume",flush=True)
     ctx.set_offline(True)

@@ -2,7 +2,7 @@ import { crest, comparison, chase, bindChase } from "./visuals.js";
 import { issue, bindIssue, film } from "./issue.js";
 import { lake, startLake } from "./lake.js";
 let releaseBook;
-import { play } from "./game.js";
+import { arcade, launch } from "./arcade.js";
 import { toggleSound, tone } from "./audio.js";
 const $ = (s) => document.querySelector(s);
 const main = $("main");
@@ -43,7 +43,7 @@ const categories = [
   "Fan culture",
   "Newsroom",
   "History",
-  "Hail Mary",
+  "Game selection",
   "Playoff atlas",
 ];
 const link = (i) => `<a href="#${routes[i]}">${names[i]}</a>`;
@@ -140,7 +140,7 @@ function tunnel() {
     $(".hero video")?.remove();
     if (index === 1) $(".hero").insertAdjacentHTML("afterbegin", film());
     $("#copy").innerHTML =
-      `<div class="label">${index === 0 ? reports.heading + " • Final" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
+      `<div class="label">${index === 0 ? reports.heading + " • Final" : "Chicago Bears Fan Universe"}</div><h1>${a}<br><em>${b}</em></h1>${index === 0 ? `<div class="finalScore"><b>CHI</b> ${reports.quarters[1][5]} <span>–</span> ${reports.quarters[2][5]} <b>GB</b></div>` : ""}<p>${line}</p><div class="actions"><a class="primary" href="#${d === 7 ? "arcade/hail" : routes[d]}">${cta} ${arrow}</a><a href="#${index === 2 ? "field" : "arcade"}"><svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12q3 0 4 6l1 6q-1 4-6-2H7q-5 6-6 2l1-6q1-6 4-6ZM5 9h6M8 6v6m7-3h2m1-2h2"/></svg>${index === 2 ? "Game day" : "Play Arcade"}</a></div>`;
     $(".pager span").innerHTML =
       pad(index + 1) +
       ' <i style="--progress:' +
@@ -459,7 +459,7 @@ const pages = [
       )
       .join("") +
     source(w.history, "Pro Football Hall of Fame"),
-  () => '<section id="game"></section>',
+  arcade,
   () => issue(c, w, reports),
 ];
 function clock() {
@@ -480,11 +480,9 @@ function clock() {
 function render() {
   releaseBook?.();
   releaseBook = null;
-  const openDuel = location.hash === "#lake/chug";
-  const i = Math.max(
-    0,
-    routes.indexOf(openDuel ? "lake" : location.hash.slice(1)),
-  );
+  if (location.hash === "#lake/chug")
+    history.replaceState(null, "", "#arcade/chug");
+  const i = Math.max(0, routes.indexOf(location.hash.slice(1).split("/")[0]));
   document.onkeydown = null;
   menu(false);
   document.title = names[i] + " | Midway Manifesto";
@@ -537,12 +535,11 @@ function render() {
       box.onchange = () =>
         localStorage.setItem(key, box.checked ? "yes" : "no");
     });
-  if (i === 7) play($("#game"), tone);
+  if (i === 7) launch(tone);
 
   clock();
   scrollTo(0, 0);
   main.focus({ preventScroll: true });
-  if (openDuel) $(".duel").scrollIntoView({ block: "center" });
 }
 window.onhashchange = render;
 render();

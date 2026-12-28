@@ -34,7 +34,7 @@ with sync_playwright() as p:
  page.reload()
  page.wait_for_selector('input',timeout=5000)
  print('offline',page.evaluate('navigator.onLine'),page.evaluate('caches.keys().then(async k=>(await (await caches.open(k[0])).keys()).length)'))
- page.goto(url+'#arcade')
+ page.goto(url+'#arcade/hail')
  page.wait_for_selector('#game button')
  page.evaluate('Math.random=()=>.5')
  page.evaluate("""()=>{

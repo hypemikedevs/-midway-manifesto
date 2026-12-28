@@ -1,7 +1,7 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.3.3-portraits";
+const version = prefix + "3.4.0-grater";
 const assets = [
   "./",
   "index.html",
@@ -10,6 +10,11 @@ const assets = [
   "visuals.js",
   "art/hunt.webp",
   "game.js",
+  "arcade.js",
+  "chug.js",
+  "grater.js",
+  "art/grind.webp",
+  "arcade.css",
   "audio.js",
   "manifest.webmanifest",
   "icon180.png",
