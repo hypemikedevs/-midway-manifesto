@@ -1,0 +1,103 @@
+#bell {
+  position: relative;
+  justify-content: center;
+  width: 41px;
+  height: 42px;
+  padding: 0;
+}
+#bell.unread:after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+#whatsNew:not([hidden]) {
+  width: 100%;
+  padding: 10px var(--edge);
+  background: #152946;
+  color: #ffd3b9;
+  font: bold 14px Arial;
+  justify-content: center;
+}
+#whatsNew[hidden],
+#privacy[hidden] {
+  display: none;
+}
+#inbox {
+  padding: 0;
+  width: min(96vw, 570px);
+  max-height: 88svh;
+  background: #071323;
+  border: 1px solid #496482;
+  color: white;
+  overscroll-behavior: contain;
+}
+#inbox::backdrop {
+  background: #020815cc;
+}
+#inbox .cover {
+  padding: 54px 20px 12px;
+  background:
+    linear-gradient(90deg, #081525, transparent),
+    url(art/hunt.webp) center/cover;
+}
+#inbox h2 {
+  font-size: 38px;
+}
+#closeInbox {
+  position: sticky;
+  float: right;
+  top: 6px;
+  margin: 6px;
+  background: #071323;
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+#stories a,
+#inbox details {
+  display: block;
+  border-bottom: 1px solid #33445b;
+  padding: 16px 20px;
+}
+#stories h3 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+#stories p,
+#inbox details {
+  font-size: 15px;
+  line-height: 1.45;
+}
+#inbox label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+#inbox input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff752c;
+}
+#inbox :disabled {
+  opacity: 0.65;
+}
+#inbox summary {
+  color: #ff945c;
+}
+@media (max-width: 385px) {
+  .brand {
+    font-size: 15px;
+  }
+  .brand svg {
+    width: 20px;
+  }
+  #bell {
+    width: 32px;
+  }
+}

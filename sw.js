@@ -1,12 +1,17 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.4.0-grater";
+const version = prefix + "3.5.0-intel";
 const assets = [
   "./",
   "index.html",
   "style.css",
   "app.js",
+  "intel.js",
+  "intel.css",
+  "data/services.json",
+  "data/inbox.json",
+  "data/finals.json",
   "visuals.js",
   "art/hunt.webp",
   "game.js",

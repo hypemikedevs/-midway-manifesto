@@ -1,3 +1,4 @@
+import { initIntel } from "./intel.js";
 import { crest, comparison, chase, bindChase } from "./visuals.js";
 import { issue, bindIssue, film } from "./issue.js";
 import { lake, startLake } from "./lake.js";
@@ -58,16 +59,25 @@ $("#menu").onclick = () => menu($("#drawer").hidden);
 $("#drawer").onclick = () => menu(false);
 $("#sound").onclick = toggleSound;
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && !$("#inbox").open) {
     menu(false);
     $("#menu").focus();
   }
 });
 const read = async (path) => (await fetch("./data/" + path + ".json")).json();
-let c, w, reports, faces, profiles;
+let c, w, reports, faces, profiles, finals, services, inbox;
 try {
-  [c, w, reports, faces, profiles] = await Promise.all(
-    ["club", "week", "edition-2026-12-25", "portraits", "profiles"].map(read),
+  [c, w, reports, faces, profiles, finals, services, inbox] = await Promise.all(
+    [
+      "club",
+      "week",
+      "edition-2026-12-25",
+      "portraits",
+      "profiles",
+      "finals",
+      "services",
+      "inbox",
+    ].map(read),
   );
 } catch (e) {
   main.innerHTML = "<p>Edition unavailable. Reconnect and reload.</p>";
@@ -382,6 +392,7 @@ function war() {
   const seed = (n) => n + " • " + w.seeds[n - 1][0];
   return (
     board() +
+    `<details id="finals"><summary>NFL finals • Week ${finals.week} • ${finals.finals.length} games</summary>${finals.finals.map((f) => '<div class="row">' + source("https://www.espn.com/nfl/game/_/gameId/" + f.id, f.score) + "</div>").join("")}</details>` +
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
     w.north
       .map(
@@ -541,6 +552,7 @@ function render() {
   scrollTo(0, 0);
   main.focus({ preventScroll: true });
 }
+initIntel(services, inbox);
 window.onhashchange = render;
 render();
 setInterval(clock, 1000);
