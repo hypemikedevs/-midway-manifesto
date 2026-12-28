@@ -11,6 +11,10 @@ with sync_playwright() as p:
     ctx.set_offline(True)
     page.reload()
     page.wait_for_selector('#verdict')
+    for game,chi,sf in [(1,1,1),(14,11,13),(15,12,13)]:
+        page.locator('#gameIndex').fill(str(game))
+        assert page.inner_text('#homeWins')==str(chi)
+        assert page.inner_text('#awayWins')==str(sf)
     for team,expected in [(None,'No. 2'),('Eagles','No. 1'),('Cardinals','No. 1'),('49ers','Tiebreak')]:
         if team:
             page.locator('.sim label').filter(has_text=team).first.tap()

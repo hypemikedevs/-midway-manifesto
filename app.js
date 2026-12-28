@@ -1,3 +1,4 @@
+import { crest, comparison, chase, bindChase } from "./visuals.js";
 import { issue, bindIssue, film } from "./issue.js";
 import { lake, startLake } from "./lake.js";
 let releaseBook;
@@ -157,6 +158,9 @@ function tunnel() {
           behavior: "smooth",
         })),
   );
+  snowfall();
+}
+function snowfall() {
   const canvas = $("canvas"),
     ctx = canvas.getContext("2d");
   const dots = Array.from({ length: 95 }, () => [
@@ -221,7 +225,7 @@ function field() {
   return (
     recap() +
     `<small>Up next • Week ${w.week} • ${day} CT</small><h2>Chicago vs ${w.opponent}</h2><div id="clock"></div><p>${w.broadcast}</p>${source(w.weather, w.forecast + " • NWS " + w.date)}
- <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${table(w.comparison)}${source(c.urls.stats, "Chicago")}${source(w.opponentSource, w.opponent)}
+ <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${comparison(w.comparison)}${source(c.urls.stats, "Chicago")}${source(w.opponentSource, w.opponent)}
  <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`
   );
 }
@@ -298,8 +302,17 @@ function selectTab(i) {
       }
     };
 }
-function headline([title, body, url, label]) {
-  return `<h2>${esc(title)}</h2><p>${esc(body)}</p>${source(url, label)}`;
+function headline([title, body, url, label, players = []]) {
+  const art = players
+    .map((name) => {
+      const i = faces.indexOf(name);
+      if (i < 0) return "";
+      const row = c.stats.Rushing.find((r) => r[0] === name);
+      return `<div class="feature"><img src="art/${i < 3 ? "player" + i : "face" + (i - 3)}.webp" alt=""><div><small>${row ? "Rushing • Season" : "Chicago • Safety"}</small><strong>${esc(name)}</strong>${row ? `<b>${row[2]} YDS　 ${row[5]} TD</b>` : ""}</div></div>`;
+    })
+    .join("");
+
+  return `<div class="features">${art}</div><h2>${esc(title)}</h2><p>${esc(body)}</p>${source(url, label)}`;
 }
 function board() {
   const b = w.raceBoard;
@@ -309,14 +322,15 @@ function board() {
    .slice(0, 2)
    .map(
      ([team, record], i) =>
-       `<div class="pace"><b>0${i + 1}</b><span>${esc(team)}</span><strong>${record}</strong></div>`,
+       `<div class="pace"><b>0${i + 1}</b>${crest(team)}<span>${esc(team)}</span><strong>${record}</strong></div>`,
    )
    .join("")}
  <p>${esc(b.deck)}</p></section>
+ ${chase(b.wins)}
  <h3>What changed</h3>
  ${b.results.map(([score, impact, id]) => `<div class="impact">${source("https://www.espn.com/nfl/game/_/gameId/" + id, score)}<p>${esc(impact)}</p></div>`).join("")}
  <h3>Who to pull for</h3>
- ${b.watch.map(([date, match, team]) => `<div class="cheer"><small>${esc(date)}</small><span>${esc(match)}</span><b>${esc(team)}</b></div>`).join("")}
+ ${b.watch.map(([date, match, team]) => `<div class="cheer"><small>${esc(date)}</small><span>${esc(match)}</span><b>${crest(team)}</b></div>`).join("")}
  <h3>Play out the finish</h3>
  <p>Give Chicago two wins and a 14–3 finish. Pick the winners of San Francisco’s last two games. No ties.</p>
  <section class="sim">${b.watch
@@ -357,7 +371,12 @@ function war() {
   return (
     board() +
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
-    table([["Club", "W", "L"], ...w.north]) +
+    w.north
+      .map(
+        ([team, wins, losses]) =>
+          `<div class="division">${crest(team)}<div>${team}<div class="tracks"><i style="--size:${(wins / 17) * 100}%"></i></div></div><strong>${wins}–${losses}</strong></div>`,
+      )
+      .join("") +
     "<h3>Chicago through 15 games</h3>" +
     table(reports.splits) +
     source(reports.standings, "NFL standings") +
@@ -469,7 +488,17 @@ function render() {
   else
     main.innerHTML = `<article><div class="banner" style="--image:url(${images[i]})"><div class="label">${categories[i]}</div><h1>${names[i]}</h1></div><div class="content">${[1, 2, 3, 5].includes(i) ? '<p class="date">Snapshot • ' + w.stamp + "</p>" : ""}${pages[i]()}</div></article>`;
   if (i === 1 || i === 8) $(".banner").insertAdjacentHTML("afterbegin", film());
-  if (i === 3) bindBoard();
+  if (i === 3) {
+    const hero = $(".banner");
+    hero.classList.add("hunt");
+    hero.insertAdjacentHTML(
+      "afterbegin",
+      '<canvas aria-hidden="true"></canvas>',
+    );
+    snowfall();
+    bindBoard();
+    bindChase(w.raceBoard.wins);
+  }
   if (i === 4) startLake(tone);
   if (i === 8) {
     $("article").classList.add("publication");

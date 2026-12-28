@@ -1,12 +1,14 @@
 // Private previews and production may share an origin with another edition.
 const prefix =
   "midway-monsters@" + new URL(self.registration.scope).pathname + ":";
-const version = prefix + "3.3.0-race";
+const version = prefix + "3.3.1-hunt";
 const assets = [
   "./",
   "index.html",
   "style.css",
   "app.js",
+  "visuals.js",
+  "art/hunt.webp",
   "game.js",
   "audio.js",
   "manifest.webmanifest",

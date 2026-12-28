@@ -306,6 +306,42 @@
       "Chicago takes the bye on common games, 5–1 to 4–2.",
       "Common games are even. Compare the combined records of the teams each club beat.",
       "Chicago earns the bye outright by one game."
+    ],
+    "wins": [
+      [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12
+      ],
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        13
+      ]
     ]
   },
   "headlines": [
@@ -313,19 +349,29 @@
       "Kyle Monangai • MRI update",
       "NFL Network’s Ian Rapoport reports a left MCL sprain, with the ACL intact and no meniscus damage. No official Detroit game designation yet. Chicago’s second-leading rusher has 590 yards and seven touchdowns.",
       "https://abc7chicago.com/post/chicago-bears-kyle-monangai-avoided-major-injury-packers-zaire-franklin-leg-grab-sources-say/20199708/",
-      "ABC7 Chicago • Dec 27"
+      "ABC7 Chicago • Dec 27",
+      [
+        "Kyle Monangai"
+      ]
     ],
     [
       "Swift ties Sayers and Payton",
       "Two scores against Green Bay put D’Andre Swift at 14 rushing touchdowns. One more in the last two games would give him the Bears’ single-season record outright.",
       "https://www.chicagobears.com/news/by-the-numbers-bears-christmas-day-victory-over-packers",
-      "Bears • By the numbers"
+      "Bears • By the numbers",
+      [
+        "D'Andre Swift"
+      ]
     ],
     [
       "Two safeties back, two picks",
       "Cam Lewis and Dillon Thieneman each intercepted Jordan Love on their return from injury. Chicago carries a +1 turnover margin into Detroit week.",
       "https://www.chicagobears.com/news/bears-safeties-cam-lewis-dillon-thieneman-secure-ints-return-from-injuries-during-christmas-day-victory",
-      "Bears • Defense"
+      "Bears • Defense",
+      [
+        "Cam Lewis",
+        "Dillon Thieneman"
+      ]
     ]
   ]
 }

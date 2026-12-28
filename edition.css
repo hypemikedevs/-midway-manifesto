@@ -587,3 +587,228 @@
   text-transform: uppercase;
   margin: 6px 0;
 }
+.banner.hunt {
+  height: clamp(250px, 34vw, 570px);
+  justify-content: flex-end;
+  padding-bottom: 3vw;
+}
+.banner.hunt:before {
+  background:
+    linear-gradient(0deg, #060d18, transparent 48%),
+    url(art/hunt.webp) 62% 22% / cover;
+}
+.hunt canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hunt h1,
+.hunt .label {
+  text-shadow: 0 2px 8px black;
+}
+.crest {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.pace {
+  gap: 10px;
+}
+.pace span {
+  line-height: 1.12;
+}
+.cheer {
+  padding: 8px 0;
+}
+.chase,
+.duel {
+  padding: 20px;
+  background: #0c1b30;
+  margin: 18px 0;
+  border-left: 3px solid var(--orange);
+}
+.chase {
+  background:
+    linear-gradient(#051125ed, #071629ce),
+    url(art/0.webp) center/cover;
+}
+.chase > svg {
+  width: 100%;
+  display: block;
+  max-height: 330px;
+}
+.chase label,
+.axis,
+.scoreline span {
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #cad9ec;
+}
+.chase input {
+  width: 100%;
+  accent-color: #ff7337;
+  margin: 0;
+  height: 34px;
+  cursor: ew-resize;
+}
+.axis,
+.scoreline,
+.duel > div,
+.division {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scoreline {
+  max-width: 500px;
+  margin: 10px auto;
+  font: 38px Anton;
+}
+.scoreline strong:first-of-type,
+.measure b:first-child {
+  color: #ff874c;
+}
+.scoreline strong:last-of-type {
+  color: #ffda97;
+}
+.duel > div:first-child {
+  font: clamp(15px, 3vw, 22px) Anton;
+  gap: 6px;
+}
+.duel > div:first-child i {
+  flex: 1;
+}
+.measure {
+  margin: 18px 0 6px;
+  text-align: center;
+  font-size: 14px;
+}
+.measure b {
+  font: clamp(14px, 3vw, 22px) Anton;
+}
+.measure b:last-child {
+  color: #87d5ff;
+}
+.tracks {
+  gap: 4px;
+}
+.tracks i {
+  height: 7px;
+  flex: 1;
+  display: block;
+  background: #ffffff1c;
+  overflow: hidden;
+}
+.tracks i:before {
+  content: "";
+  display: block;
+  width: var(--size);
+  background: #ff712c;
+  height: 100%;
+}
+.duel .tracks i:first-child {
+  transform: scaleX(-1);
+}
+.tracks i + i:before {
+  background: #60b3e4;
+}
+.division {
+  gap: 16px;
+  margin: 15px 0;
+  font: 21px Anton;
+}
+.division > div {
+  flex: 1;
+}
+.division strong {
+  font-weight: 400;
+  font-size: 26px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 8px;
+  margin-top: 28px;
+}
+.feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(150px, 21vw, 220px);
+  padding: 16px;
+  background: url(art/scene2.webp) center/cover;
+  border-bottom: 3px solid #ff6926;
+}
+.feature img {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  top: 0;
+  z-index: -2;
+  mask-image: linear-gradient(90deg, transparent, black 30%);
+}
+.feature:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #041125 10%,
+    #041125ce 43%,
+    transparent 78%
+  );
+  z-index: -1;
+}
+.feature strong {
+  display: block;
+  font: clamp(22px, 4.7vw, 40px) Anton;
+  text-transform: uppercase;
+  text-shadow: 1px 2px 4px black;
+}
+.feature b {
+  color: #ff965f;
+  font: 21px Anton;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chase polyline {
+    stroke-dasharray: 1;
+    animation: trace 1.3s ease-out;
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .tracks i:before {
+    animation: fillTrack 0.8s ease-out;
+    transform-origin: left;
+  }
+  @keyframes fillTrack {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .sim output strong {
+    animation: enter 0.32s;
+  }
+}
+@media (max-width: 520px) {
+  .duel {
+    padding: 12px;
+  }
+  .pace {
+    font-size: 20px;
+  }
+  .feature small {
+    font-size: 10px;
+  }
+  .banner.hunt {
+    padding-bottom: 18px;
+  }
+}
