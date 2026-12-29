@@ -936,3 +936,39 @@
     font-size: min(12.8vw, 76px);
   }
 }
+.northGame {
+  background:
+    linear-gradient(#061223bd, #061223ed),
+    url(art/0.webp) center/cover;
+  text-align: center;
+  padding: 18px 8px;
+  border-top: 3px solid var(--orange);
+  margin: 0 auto 24px;
+}
+.northGame h2 {
+  margin: 12px 0;
+}
+.northGame > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  max-width: 530px;
+  margin: auto;
+  font: bold 14px Arial;
+  text-transform: uppercase;
+}
+.northGame strong {
+  display: block;
+  font: clamp(36px, 6vw, 64px) Anton;
+}
+.northGame .crest {
+  margin: auto;
+  width: 52px;
+  height: 52px;
+}
+.northGame > div > div:last-child strong {
+  color: #ff8147;
+}
+.northGame p {
+  margin: 14px auto 0;
+}

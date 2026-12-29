@@ -1,56 +1,56 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "week": 17,
   "kickoff": "2027-01-03T15:25:00-06:00",
   "opponent": "Detroit",
   "broadcast": "Soldier Field • FOX • ESPN Chicago • WVIV",
-  "forecast": "Early outlook • Partly sunny, high near 48°F",
+  "forecast": "Sunday • Partly sunny, high near 45°F",
   "weather": "https://forecast.weather.gov/MapClick.php?lat=41.8623&lon=-87.6167",
   "comparison": [
     [
       "Per game",
       "Chicago (15)",
-      "Detroit (14)"
+      "Detroit (15)"
     ],
     [
       "Offense • yd",
       "370.3",
-      "391.7"
+      "389.1"
     ],
     [
       "Rush • yd",
       "134.2",
-      "135.3"
+      "133.8"
     ],
     [
       "Defense • yd",
       "336.3",
-      "329.0"
+      "324.1"
     ],
     [
       "Rush allowed",
       "106.6",
-      "91.5"
+      "89.9"
     ],
     [
       "Points",
       "27.1",
-      "28.6"
+      "27.9"
     ],
     [
       "Points allowed",
       "21.1",
-      "22.8"
+      "21.9"
     ],
     [
       "Third down",
       "90/206 · 43.7%",
-      "67/168 · 39.9%"
+      "73/182 · 40.1%"
     ]
   ],
   "keys": [
-    "Stay ahead of the chains. Detroit allows just 91.5 rushing yards per game. Mix short throws with early runs to keep third downs manageable.",
-    "Make Detroit settle for three. The Lions average 391.7 yards per game, but Chicago just held Green Bay to one touchdown on three red-zone trips."
+    "Stay out of third-and-long. Detroit held the Giants to 1 of 12 on third down and allows just 89.9 rushing yards a game. Give Williams quick throws on first down.",
+    "Track Jahmyr Gibbs out of the backfield. He ran for 94 yards and scored both Lions touchdowns Monday, one rushing and one receiving."
   ],
   "metrics": [
     [
@@ -106,16 +106,16 @@
       "12–3"
     ],
     [
-      "New York Giants",
-      "8–5–1"
-    ],
-    [
       "Carolina",
       "9–6"
     ],
     [
+      "New York Giants",
+      "8–6–1"
+    ],
+    [
       "Detroit",
-      "11–3"
+      "12–3"
     ],
     [
       "Minnesota",
@@ -142,11 +142,11 @@
       "6–9"
     ],
     [
-      "Dallas Cowboys",
-      "5–9"
+      "New Orleans Saints",
+      "5–10"
     ],
     [
-      "New Orleans Saints",
+      "Dallas Cowboys",
       "5–10"
     ],
     [
@@ -162,8 +162,8 @@
       "4–11"
     ]
   ],
-  "guide": "Pull for the Giants in Detroit on Monday. Beat the Lions at Soldier Field and Chicago wins the North either way. If Detroit wins Monday, the January 3 winner takes the division.",
-  "ties": "If New York wins Monday, Chicago could still lose to Detroit and win the North by beating Minnesota while Green Bay beats Detroit. A Bears–Lions split puts division record next in line.",
+  "guide": "Beat Detroit and Chicago wins the NFC North. The Bears took the first meeting 39–35 at Ford Field. A sweep would settle the tiebreaker even if both clubs finish 13–4.",
+  "ties": "A Lions win gives Detroit a 4–1 division record against Chicago’s 2–3. Even a Bears win and Lions loss in Week 18 couldn’t close that gap. A tie Sunday leaves the North open. Chicago visits Minnesota and Detroit visits Green Bay in Week 18.",
   "history": "https://www.profootballhof.com/teams/chicago-bears/",
   "years": [
     [
@@ -193,11 +193,11 @@
     ]
   ],
   "opponentSource": "https://www.detroitlions.com/team/stats/",
-  "nextLine": "Beat Detroit to win the NFC North",
-  "status": "First in the North • NFC No. 2",
-  "tiebreak": "Minnesota is out of the division race. Beat Detroit to clinch.",
-  "clinched": "Playoff berth clinched",
-  "stamp": "Dec 27 • 6:30 PM CT",
+  "nextLine": "Jan 3 • 3:25 PM CT • Soldier Field • FOX",
+  "status": "NFC No. 2 • Beat Detroit to win the North",
+  "tiebreak": "Both teams are 12–3. Chicago leads on the head-to-head win at Ford Field.",
+  "clinched": "Playoff spot secured • No. 2 in the NFC",
+  "stamp": "Dec 29 • 5:33 PM CT",
   "north": [
     [
       "Chicago",
@@ -206,7 +206,7 @@
     ],
     [
       "Detroit",
-      11,
+      12,
       3
     ],
     [
@@ -221,9 +221,19 @@
     ]
   ],
   "raceBoard": {
-    "title": "One game back",
-    "deck": "Kansas City held the 49ers to nine. Chicago can still bring the NFC playoffs through Soldier Field, but even two wins won’t guarantee the bye.",
+    "title": "Win Sunday, win the North",
+    "deck": "Detroit beat New York 17–10. Chicago still holds the No. 2 seed. A win at Soldier Field locks up the division and at least one home playoff game. A loss sends the Bears on the road as a wild card.",
     "results": [
+      [
+        "DET 17 · NYG 10",
+        "Detroit catches Chicago at 12–3. Carolina climbs to No. 3 and the Giants slip to No. 4. As the bracket stands, Chicago would host Seattle and Detroit would visit New York.",
+        "401873155"
+      ],
+      [
+        "JAX 30 · DAL 24",
+        "Dallas drops to 5–10 and No. 13 in the NFC. Chicago’s seed did not change.",
+        "401873154"
+      ],
       [
         "KC 20 · SF 9",
         "San Francisco falls to 13–2. The Chiefs are an AFC opponent, so the Niners keep their 9–1 NFC record.",
@@ -233,19 +243,9 @@
         "WAS 17 · MIN 10",
         "The North is down to Chicago and Detroit. Minnesota can still make the playoffs as a wild card.",
         "401873147"
-      ],
-      [
-        "CAR 16 · PIT 6",
-        "The Panthers move to 9–6. Beat Detroit and Chicago locks up at least the No. 2 seed, with Carolina unable to reach 13 wins and New York capped at 11–5–1.",
-        "401873144"
       ]
     ],
     "watch": [
-      [
-        "Dec 28",
-        "Giants at Lions",
-        "NYG"
-      ],
       [
         "Jan 3",
         "Lions at Bears",
@@ -347,12 +347,18 @@
   "headlines": [
     [
       "Kyle Monangai • MRI update",
-      "NFL Network’s Ian Rapoport reports a left MCL sprain, with the ACL intact and no meniscus damage. No official Detroit game designation yet. Chicago’s second-leading rusher has 590 yards and seven touchdowns.",
-      "https://abc7chicago.com/post/chicago-bears-kyle-monangai-avoided-major-injury-packers-zaire-franklin-leg-grab-sources-say/20199708/",
-      "ABC7 Chicago • Dec 27",
+      "NFL Network reported a left MCL sprain. ESPN’s Jeremy Fowler put the expected absence at two to four weeks. That estimate puts both remaining regular-season games in doubt. The Bears have not issued a Week 17 game designation.",
+      "https://www.cbssports.com/fantasy/football/news/bears-kyle-monangai-expected-absence-of-2-to-4-weeks/",
+      "CBS Sports • Recovery estimate",
       [
         "Kyle Monangai"
       ]
+    ],
+    [
+      "Fan Appreciation at Soldier Field",
+      "The Bears’ official app has a daily scavenger hunt through January 3. Look for a hidden Dr Pepper can starting at 9 AM CT for a chance at that day’s prize.",
+      "https://www.chicagobears.com/news/bears-launch-one-of-a-kind-scavenger-hunt-in-app",
+      "Chicago Bears • How to enter"
     ],
     [
       "Swift ties Sayers and Payton",
@@ -373,5 +379,7 @@
         "Dillon Thieneman"
       ]
     ]
-  ]
+  ],
+  "issue": "The North on the line",
+  "scouting": "https://www.espn.com/nfl/game/_/gameId/401873155"
 }

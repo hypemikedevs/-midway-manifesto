@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "urls": {
     "roster": "https://www.chicagobears.com/team/players-roster/",
     "stats": "https://www.chicagobears.com/team/stats",
@@ -27,7 +27,7 @@
         "RB",
         "5-11",
         "196",
-        "27",
+        "28",
         "6",
         "Washington"
       ],
@@ -738,16 +738,6 @@
         "College"
       ],
       [
-        "Earnest Brown IV",
-        "68",
-        "DL",
-        "6-5",
-        "270",
-        "27",
-        "3",
-        "Northwestern"
-      ],
-      [
         "Josh Butler",
         "26",
         "DB",
@@ -930,21 +920,21 @@
       [
         "LT",
         "Theo Benedet",
-        "Ozzy Trapilo",
+        "Jordan McFadden",
         "",
         ""
       ],
       [
         "LG",
         "Joe Thuney",
-        "Jordan McFadden",
+        "",
         "",
         ""
       ],
       [
         "C",
-        "Garrett Bradbury",
         "Logan Jones",
+        "Garrett Bradbury",
         "",
         ""
       ],
@@ -958,7 +948,7 @@
       [
         "RT",
         "Darnell Wright",
-        "Ozzy Trapilo",
+        "",
         "",
         ""
       ],
@@ -967,7 +957,7 @@
         "Colston Loveland",
         "Sam Roush",
         "Qadir Ismail",
-        ""
+        "Hayden Large"
       ],
       [
         "WR",
@@ -1051,7 +1041,7 @@
       [
         "S",
         "Dillon Thieneman",
-        "Elijah Hicks",
+        "Marlen Sewell",
         "",
         ""
       ],
@@ -2034,6 +2024,10 @@
       "December"
     ],
     [
+      "12/29",
+      "Released Earnest Brown IV from practice squad."
+    ],
+    [
       "12/24",
       "Elevated DBs C.J. Gardner-Johnson and Elijah Jones to active roster."
     ],
@@ -2064,19 +2058,27 @@
     [
       "12/19",
       "Elevated DB Elijah Jones and DL Jamree Kromah to active roster."
-    ],
-    [
-      "12/19",
-      "Signed DB Marlen Sewell to active roster."
     ]
   ],
   "news": [
     [
-      "Chicago Bears up-to-date playoff scenarios Dec 26, 2026 The Bears, who clinched a playoff berth with a win over the Packers Christmas Day, can capture their sec",
+      "Monsters Across the Pond: How the Bears are using girls flag football to change lives in the UK Dec 29, 2026 The Chicago Bears on Monday premiered the first-eve",
+      "https://www.chicagobears.com/news/monsters-across-the-pond-how-the-bears-are-using-girls-flag-football-to-change-lives-in-the-uk"
+    ],
+    [
+      "Chicago Bears up-to-date playoff scenarios Dec 28, 2026 With Detroit's 17-10 victory over the Giants Monday night, the winner of Sunday's Bears-Lions game at So",
       "https://www.chicagobears.com/news/chicago-bears-playoff-scenarios-standings-2026-wild-card-nfc-north-division"
     ],
     [
-      "By the Numbers: Bears' Christmas Day victory over Packers Dec 25, 2026 Here are some notable numbers and stats from the Bears’ 21-19 win over the Packers Christ",
+      "Bears launch One-of-a-Kind Scavenger Hunt in app Dec 28, 2026 To kick off the week leading into the Fan Appreciation game on Jan. 3, the Chicago Bears and Dr Pe",
+      "https://www.chicagobears.com/news/bears-launch-one-of-a-kind-scavenger-hunt-in-app"
+    ],
+    [
+      "Chicago Bears premiere U.K.-inspired Episode of 1920 Football Drive Dec 28, 2026 The Chicago Bears announced the premiere of the first-ever international episod",
+      "https://www.chicagobears.com/news/chicago-bears-premiere-u-k-inspired-episode-of-1920-football-drive"
+    ],
+    [
+      "By the Numbers: Bears' Christmas Day victory over Packers Dec 25, 2026 Here are some notable numbers and stats from the Bears' 21-19 win over the Packers Christ",
       "https://www.chicagobears.com/news/by-the-numbers-bears-christmas-day-victory-over-packers"
     ],
     [

@@ -117,7 +117,7 @@ const slides = [
     "Loop",
     w.seeds.find(([name]) => name === "Chicago")[1] + " • " + w.status,
     1,
-    "Relive the win",
+    "Lions preview",
   ],
   [w.opponent, "Is next", w.nextLine, 3, "The War Room"],
   [
@@ -224,6 +224,12 @@ function recap() {
  ${table(reports.drives)}${source(reports.pbp, "ESPN play-by-play")}<details><summary>Chicago player box score</summary>${panels(reports.box)}</details>${source(reports.url, "ESPN box score")}
  <hr class="divider">`;
 }
+function showdown() {
+  const record = Object.fromEntries(w.seeds);
+  return `<section class="northGame"><small>NFC North • Week ${w.week}</small><h2>${esc(w.issue)}</h2>
+ <div>${["Detroit", "Chicago"].map((name) => `<div>${crest(name)}<strong>${record[name]}</strong>${name}</div>`).join("<span>AT</span>")}</div>
+ <p>${esc(w.nextLine)}</p>${source(w.race, "Division tiebreakers")}</section>`;
+}
 function field() {
   const day = new Date(w.kickoff).toLocaleString("en-US", {
     timeZone: "America/Chicago",
@@ -234,10 +240,10 @@ function field() {
     minute: "2-digit",
   });
   return (
-    recap() +
+    showdown() +
     `<small>Up next • Week ${w.week} • ${day} CT</small><h2>Chicago vs ${w.opponent}</h2><div id="clock"></div><p>${w.broadcast}</p>${source(w.weather, w.forecast + " • NWS " + w.date)}
- <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${comparison(w.comparison)}${source(c.urls.stats, "Chicago")}${source(w.opponentSource, w.opponent)}
- <h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`
+ <h3>Keys to victory • Analysis</h3>${w.keys.map((k) => "<p>" + k + "</p>").join("")}${comparison(w.comparison)}${source(w.scouting, "Monday box score")}${source(c.urls.stats, "Chicago")}${source(w.opponentSource, w.opponent)}
+ <details><summary>Last game • Packers at Bears</summary>${recap()}</details><h3>Regular season</h3>${c.games.map((g) => '<p class="row">Week ' + esc(g.replace(/(AT|VS) (\w+) (.*?) \2/, "$1 $3 $2").replace("FINAL ", "")) + "</p>").join("")}${source(c.urls.schedule, "Official schedule")}`
   );
 }
 function headshot(name) {
@@ -300,7 +306,7 @@ function selectTab(i) {
         .map((rows, i) => "<h3>" + reports.teamNames[i] + "</h3>" + table(rows))
         .join("") +
       source(c.urls.injury, "Official injury report"),
-    "<h2>Through Week 16</h2><p>Season totals include the Christmas final. League ranks reflect yards per game through the Kansas City final.</p>" +
+    "<h2>Through Week 16</h2><p>Season totals include the Christmas final. League ranks reflect yards per game through all 16 Week 16 finals.</p>" +
       table(w.metrics) +
       Object.entries(w.sources)
         .map(([k, url]) => source(url, k))
@@ -340,7 +346,7 @@ function headline([title, body, url, label, players = []]) {
 function board() {
   const b = w.raceBoard;
   return `<section class="road">
- <small>Road to the NFC bye</small><h2>${esc(b.title)}</h2>
+ <small>NFC playoff picture</small><h2>One game back of San Francisco</h2>
  ${w.seeds
    .slice(0, 2)
    .map(
@@ -354,7 +360,7 @@ function board() {
  ${b.results.map(([score, impact, id]) => `<div class="impact">${source("https://www.espn.com/nfl/game/_/gameId/" + id, score)}<p>${esc(impact)}</p></div>`).join("")}
  <h3>Who to pull for</h3>
  ${b.watch.map(([date, match, team]) => `<div class="cheer"><small>${esc(date)}</small><span>${esc(match)}</span><b>${crest(team)}</b></div>`).join("")}
- <h3>Play out the finish</h3>
+ <h3>Play out the finish</h3><p>Philadelphia kicks off in San Francisco at the same time as Bears–Lions. Pull for the Eagles.</p>
  <p>Give Chicago two wins and a 14–3 finish. Pick the winners of San Francisco’s last two games. No ties.</p>
  <section class="sim">${b.watch
    .filter((row) => row[1].includes("49ers"))
@@ -392,6 +398,7 @@ function bindBoard() {
 function war() {
   const seed = (n) => n + " • " + w.seeds[n - 1][0];
   return (
+    showdown() +
     board() +
     `<details id="finals"><summary>Around the Loop • NFL Week ${finals.week} • ${finals.finals.length} games</summary>${finals.finals.map((f) => '<div class="row">' + source("https://www.espn.com/nfl/game/_/gameId/" + f.id, f.score) + "</div>").join("")}</details>` +
     "<small>Playoff berth clinched • NFC No. 2</small><h2>NFC North</h2>" +
@@ -430,6 +437,12 @@ const pages = [
     `${lake()}<h2>The skyline walk</h2><p>Start with the skyline at Adler Planetarium. Follow the water west past the Shedd Aquarium, then turn south for the stadium colonnades. On a winter Sunday the last stretch smells like charcoal and grilled onions.</p><h3>Tailgate roll call</h3>${["Navy & orange layers", "Hand warmers", "Italian beef & giardiniera", "Mobile tickets", "Portable charger"].map((s, i) => `<label class="row"><input type="checkbox" data-item="${i}"> ${s}</label>`).join("")}`,
   () =>
     `<a class="wire" href="#war">${w.raceBoard.title} • War Room ${arrow}</a>` +
+    headline([
+      "Winner takes the North",
+      w.raceBoard.deck,
+      w.race,
+      "Bears • Playoff scenarios",
+    ]) +
     w.headlines.map(headline).join("") +
     "<small>Christmas at Soldier Field</small><h2>Back to the playoffs</h2><p>" +
     reports.history +

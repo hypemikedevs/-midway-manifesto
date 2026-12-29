@@ -22,7 +22,7 @@ export function issue(c, w, reports) {
     [
       "clinch",
       "Inside<br>the Loop",
-      `<p>${reports.issue} • CHI ${reports.quarters[1][5]} – GB ${reports.quarters[2][5]}</p><strong>${w.seeds.find((r) => r[0] === "Chicago")[1]}</strong><p>${w.clinched}</p>`,
+      `<p>${w.issue} • Detroit at Chicago</p><strong>${w.seeds.find((r) => r[0] === "Chicago")[1]}</strong><p>${w.clinched}</p><p>${w.nextLine}</p>`,
     ],
     [
       "0",
